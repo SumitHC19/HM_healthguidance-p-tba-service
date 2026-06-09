@@ -1,0 +1,38 @@
+app:
+  allowTestCfg: true
+  udp:
+    db: udpdev
+    provision-collection-name: healthManagementPlanChoice
+prvd:
+  tba:
+    defaultServer: DGQX
+    connectionType: ZOS
+    editResolver: REST
+    zos:
+      maxPoolSize: 50
+      connectionTimeout: 5000
+      socketTimeout: 30000
+      maxConnectionsPerRoute: 25
+  mongo:
+    credentials:
+      userSecret: atlas.udp.user
+      passwordSecret: atlas.udp.password
+      database: udpdev
+    cluster:
+      hostSrv: mongodb+srv://udp-1-mongodb-dv-pl-0.ryucp9.mongodbgov.net
+    ssl:
+      enabled: true
+      invalidHostNameAllowed: true
+####################################################################################################
+management:
+  endpoints:
+    web:
+      base-path: /
+####################################################################################################
+spring:
+  main:
+    allow-bean-definition-overriding: true
+
+eureka:
+  client:
+    enabled: false

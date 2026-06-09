@@ -1,0 +1,1854 @@
+
+openapi: 3.0.0
+info:
+  version: '1.4'
+  title: Person Health Guidance
+  description: '
+
+    The API for Health Information. This service can be used to retrieve details about health information for plans and participant
+    health information.'
+  contact:
+    name: Alight Integration Center
+    email: integrationcenter@alight.com
+    url: https://alight.com/apis
+paths:
+  /healthGuidance/computeHealthcareCosts:
+    get:
+      operationId: getComputeHealthcareCosts
+      description: '
+
+        This will return the price and credit for options along with estimated out-of-pocket costs for a participant.'
+      summary: '
+
+        Get the estimated costs for a participant''s options.'
+      parameters:
+      - name: alightPersonSessionToken
+        in: header
+        description: Person Session Token. The participant information provided here will be used to gather the person
+          specific guidance.
+        schema:
+          type: string
+        required: true
+      - name: alightRequestHeader
+        in: header
+        description: Request Header.
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: planId
+        required: false
+        description: The plan these questions should be pulled for. If not present this will default to the Medical
+          plan.
+        schema:
+          type: string
+      - in: query
+        name: businessProcessReferenceId
+        required: true
+        description: Business Process Reference Id for the participant's specific business process being run.
+        schema:
+          type: string
+      - in: query
+        name: guidanceType
+        required: false
+        description: This flag allows the user to switch between the two guidance types("standardGuidance" and
+          "medicalGuidanceEstimator" ).This flag defaults to "medicalGuidanceEstimator" if no values are passed.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: The estimated costs for a participant including the cost of the plan and out-of-pocket expenses.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/estimates'
+        '400':
+          description: Bad request. Missing required parameter.
+        default:
+          description: Unexpected Error.
+      tags:
+      - Health Costs
+  /healthGuidance/personQuestions:
+    get:
+      operationId: getPersonQuestions
+      description: '
+
+        Get the all the questions for more personilzed estimates.'
+      summary: '
+
+        This call will return the participant responses if present. If not present, national averages or prior year usage
+        will be returned.'
+      parameters:
+      - name: alightPersonSessionToken
+        in: header
+        description: Person Session Token. The participant information provided here will be used to gather the person
+          specific answers to the questions.
+        schema:
+          type: string
+        required: true
+      - name: alightRequestHeader
+        in: header
+        description: Request Header.
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: businessProcessReferenceId
+        required: true
+        description: Business Process Reference Id for the participant's specific business process being run.
+        schema:
+          type: string
+      - in: query
+        name: planId
+        required: false
+        description: The plan these questions should be pulled for. If not present this will default to the Medical
+          plan.
+        schema:
+          type: string
+      - in: query
+        name: guidanceType
+        required: false
+        description: This flag allows the user to switch between the two guidance types("standardGuidance" and
+          "medicalGuidanceEstimator" ).This flag defaults to "medicalGuidanceEstimator" if no values are passed.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Questions to request responses from a participant to customize estimates to their expected usage.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/questionsAndAnswers'
+        '400':
+          description: Bad request. Missing required parameter.
+        default:
+          description: Unexpected Error.
+      tags:
+      - Person Health Guidance
+  /healthGuidance/personAnswers:
+    post:
+      operationId: postPersonAnswers
+      description: '
+
+        Saves the participant''s answers.'
+      summary: '
+
+        This service call commits the participant''s answers to health questions.'
+      requestBody:
+        description: Participant elections for plan.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/answers'
+      parameters:
+      - name: alightPersonSessionToken
+        in: header
+        description: Person Session Token.
+        schema:
+          type: string
+        required: true
+      - name: alightRequestHeader
+        in: header
+        description: Request Header.
+        schema:
+          type: string
+        required: true
+      responses:
+        '201':
+          description: Successful POST.
+        '400':
+          description: Bad request. Missing required parameters
+        default:
+          description: Unexpected Error.
+      tags:
+      - Person Health Guidance
+  /healthPlanDesignData:
+    get:
+      operationId: getHealthPlanDesignData
+      description: '
+
+        Retrieves health plan design data including medical, dental, vision plan and supplemental plan information for the SAVVI recommendation engine.'
+      summary: '
+
+        Get health plan design data for medical, dental, vision and supplemental products.'
+      parameters:
+      - name: alightPersonSessionToken
+        in: header
+        description: Person Session Token. The participant information provided here will be used to gather plan design data.
+        schema:
+          type: string
+        required: true
+      - name: alightRequestHeader
+        in: header
+        description: Request Header.
+        schema:
+          type: string
+        required: true
+      responses:
+        '200':
+          description: Health plan design data including network information and service details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/healthPlanDesignData'
+        '400':
+          description: Bad request. Missing required parameter.
+        default:
+          description: Unexpected Error.
+      tags:
+      - Health Plan Design
+  /healthCareCostSummary:
+    get:
+      operationId: healthCareCostSummary
+      description: '
+
+        This will return the health care cost summary details.'
+      summary: '
+
+        Get health care cost summary details.'
+      parameters:
+      - name: alightPersonSessionToken
+        in: header
+        description: Person Session Token. The participant information provided here will be used to gather the person
+          specific guidance.
+        schema:
+          type: string
+        required: true
+      - name: alightRequestHeader
+        in: header
+        description: Request Header.
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: effectiveDate
+        required: false
+        description: effective date to get health care cost summary.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: The estimated costs for a participant including the cost of the plan and out-of-pocket expenses.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/healthCareCostSummary'
+        '400':
+          description: Bad request. Missing required parameter.
+        default:
+          description: Unexpected Error.
+      tags:
+      - Health Care Cost Summary
+components:
+  schemas:
+    estimates:
+      type: object
+      description: Provides participant health information.
+      properties:
+        estimate:
+          type: object
+          description: Provisional data associated with the pending enrollment event.
+          required:
+          - zipCode
+          - planId
+          - planYear
+          - optionEstimates
+          properties:
+            zipCode:
+              type: string
+              description: '
+
+                The postal zip code used for the participant''s estimates.
+
+                '
+              example: 12345-1234
+            planId:
+              type: string
+              description: '
+
+                The identifier associated with the estimates.
+
+                '
+              example: "3500"
+            estimateType:
+              type: string
+              description: '
+
+                The values used for the estimation. This field can be any one of
+
+
+                ''nationalAverages'' / ''priorYearUtilization'' / ''participantAnswers'' / ''default''
+
+                '
+              example: priorYearUtilization
+            planYear:
+              type: string
+              description: '
+
+                The plan year the estimate cost is a part of.
+
+                '
+              example: "2018"
+            questionnaireCompletionDate:
+              type: string
+              format: date
+              description: '
+
+                The completion date of the questions asked of the participant, if present.
+
+                '
+              example: '2018-11-01'
+            optionEstimates:
+              type: array
+              items:
+                type: object
+                description: Provides the option information for the participant's responses along with estimated costs.
+                required:
+                - optionId
+                - coverageCategoryId
+                - totalEstimatedCost
+                properties:
+                  optionId:
+                    type: string
+                    description: '
+
+                      The option the estimated cost is associated with.
+
+                      '
+                    example: "3550"
+                  coverageCategoryId:
+                    type: string
+                    description: '
+
+                      The coverage category the estimated cost is associated with.
+
+                      '
+                    example: "3550"
+                  priceAmount:
+                    type: number
+                    example: 7500.75
+                    description: '
+
+                      The price of the option the participant would pay out-of-pocket.
+
+                      '
+                  creditAmount:
+                    type: number
+                    example: 1000.75
+                    description: '
+
+                      The credits provided for option.
+
+                      '
+                  employerContribution:
+                    type: number
+                    example: 1000.75
+                    description: '
+
+                      The amount provided by the employer into a spending account or reimbursement account for this option,
+                      if applicable.
+
+                      '
+                  deductible:
+                    type: number
+                    example: 3000.75
+                    description: '
+
+                      The out-of-pocket cost for deductibles throughout the year for the participant.
+
+                      '
+                  officeVisitCost:
+                    type: number
+                    example: 1000.75
+                    description: '
+
+                      The out-of-pocket cost for office visits throughout the year for the participant.
+
+                      '
+                  prescriptionDrugExpenses:
+                    type: number
+                    example: 1000.75
+                    description: '
+
+                      The field holds the prescriptionDrugExpenses.
+
+                      '
+                  prescriptionDrugCost:
+                    type: number
+                    example: 1000.75
+                    description: '
+
+                      The out-of-pocket cost for prescription services throughout the year for the participant.
+
+                      '
+                  hospitalizationCost:
+                    type: number
+                    example: 2000.75
+                    description: '
+
+                      The out-of-pocket cost for hospitalizations throughout the year for the participant.
+
+                      '
+                  medicalCost:
+                    type: number
+                    example: 2000.75
+                    description: '
+
+                      The field holds the medical cost.
+
+                      '
+                  otherCost:
+                    type: number
+                    example: 500.75
+                    description: '
+
+                      The out-of-pocket cost for other services throughout the year for the participant.
+
+                      '
+                  annualPaycheckCost:
+                    type: number
+                    example: 6500.75
+                    description: '
+
+                      The amount expected to be taken out of the particpants paycheck. This would be the priceAmount - creditAmount.
+
+                      '
+                  subTotalEstimatedOutOfPocketCost:
+                    type: number
+                    example: 7500.75
+                    description: '
+
+                      The amount expected for the participant to pay out-of-pocket for their medical costs throughout the
+                      year. This is the sum of deductible, officeVisitCost, hospitalizationCost, prescriptionDrugCost, and
+                      otherCost.
+
+                      '
+                  totalEstimatedCost:
+                    type: number
+                    example: 13000.75
+                    description: '
+
+                      The total estimated cost of planPrice, deductible, officeVisitCost, hospitalizationCost, prescriptionCost,
+                      and otherCost reduced by the credits  and employerContribution provided.
+
+                      '
+    questionsAndAnswers:
+      type: object
+      description: Provides participant questions and responses to those questions.
+      properties:
+        questionsAndAnswers:
+          type: array
+          items:
+            type: object
+            description: The questions needed to be asked to estimate the participant plan costs.
+            required:
+            - context
+            - planId
+            - questions
+            properties:
+              planId:
+                type: string
+                description: '
+
+                  The identifier associated with the estimates.
+
+                  '
+                example: "3500"
+              businessProcessReferenceId:
+                type: string
+                description: '
+
+                  The identifier associated with a business process.
+
+                  '
+                example: "123456789"
+              questionnaireCompletionDate:
+                type: string
+                format: date
+                description: '
+
+                  The completion date of the questions asked of the participant, if present.
+
+                  '
+                example: '2018-11-01'
+              isCoveredInPriorYear:
+                type: boolean
+                example: true
+                description: '
+
+                  To check whether Prior Year Claims information was present.
+
+                  '
+              questions:
+                type: array
+                items:
+                  type: object
+                  description: Provides the question information for the participant's responses.The maximum length of
+                    this array is 588
+                  required:
+                  - questionsId
+                  - serviceType
+                  - questionsLabel
+                  - answersType
+                  - answers
+                  - personAnswers
+                  properties:
+                    questionsId:
+                      type: string
+                      description: '
+
+                        Reference identifier for a question.
+
+                        '
+                      example: "2"
+                    serviceType:
+                      type: string
+                      example: inpatientProcedures
+                      description: "\nA value that helps define what type of question this is.\n\n  *'adultPhysicalExamsOrWellVisits'\n\
+                        \n  *'adultScreenings'\n\n  *'childPhysicalExamsOrWellVisits'\n\n  *'childImmunizations'\n\n  *'primaryDoctorVisits'\n\
+                        \n  *'specialistVisits'\n\n  *'laboratoryServices'\n\n  *'chiropracticVisits'\n\n  *'shortHospitalAdmissions'\n\
+                        \n  *'mediumHospitalAdmissions'\n\n  *'longHospitalAdmissions'\n\n  *'outpatientSurgery'\n\n  *'retailPrescriptionsGeneric'\n\
+                        \n  *'retailPrescriptionsBrand'\n\n  *'mailOrderPrescriptionsGeneric'\n\n  *'mailOrderPrescriptionsGeneric'\n\
+                        \n  *'oralContraceptivesMailOrderGeneric'\n\n  *'oralContraceptivesMailOrderBrand'\n\n  *'maternityCarePhysicianServices'\n\
+                        \n  *'maternityCareHospitalAdmission'\n\n  *'NotInUse'\n\n  *'oralContraceptivesRetailGeneric'\n\n\
+                        \  *'oralContraceptivesRetailBrand'\n\n  *'retailPrescriptionsNonFormulary'\n\n  *'mailOrderPrescriptionsNonFormulary'\n\
+                        \n  *'urgentCareVisits'\n\n  *'emergencyRoom'\n"
+                    questionsLabel:
+                      type: string
+                      example: Inpatient Procedures
+                      description: '
+
+                        A description of the question that is presented to the participant. This description could be translated
+                        into a foreign language as needed.
+
+                        '
+                    answersType:
+                      type: string
+                      example: "6"
+                      description: '
+
+                        This field holds the numeric answer types.
+
+                        '
+                    personAnswers:
+                      type: array
+                      items:
+                        type: object
+                        required:
+                        - coveredPersonInternalId
+                        - customAnswersValue
+                        - priorYearAnswersValue
+                        - nationalAverageAnswersValue
+                        description: Answer information for this question
+                        properties:
+                          coveredPersonInternalId:
+                            type: string
+                            description: '
+
+                              The participant or dependent this response is tied to.
+
+                              '
+                            example: "123456789"
+                          customAnswersValue:
+                            type: string
+                            description: '
+
+                              This is the custom average value that the participant recently answered during the pending enrollment
+                              period.
+
+                              This is used to tie to participantAnswers answer
+
+                              value to get the full descriptions if needed. If
+
+                              answersType is of definedValidValues type, then
+
+                              this answer value can be tied to the answers array
+
+                              for additional label and text information.
+
+                              '
+                            example: "1"
+                          priorYearAnswersValue:
+                            type: string
+                            description: '
+
+                              This is the answer that the participant provided in the prior year.
+
+                              This is used to tie to participantAnswers answer value to
+
+                              get the full descriptions if needed. If
+
+                              answersType is of definedValidValues type, then
+
+                              this answer value can be tied to the answers array
+
+                              for additional label and text information.
+
+                              '
+                            example: "1"
+                          nationalAverageAnswersValue:
+                            type: string
+                            description: '
+
+                              This is the national average value for an answer.
+
+                              This is used to tie to participantAnswers answer
+
+                              value to get the full descriptions if needed. If
+
+                              answersType is of definedValidValues type, then
+
+                              this answer value can be tied to the answers array
+
+                              for additional label and text information.
+
+                              '
+                            example: "1"
+                          estimateType:
+                            type: string
+                            description: '
+
+                              The values used for the estimation. This field can be any one of
+
+
+                              ''nationalAverages'' / ''priorYearUtilization'' / ''participantAnswers'' / ''default''
+
+                              '
+                            example: priorYearUtilization
+              persons:
+                type: array
+                items:
+                  type: object
+                  description: Provides the person information for the participant's responses. This will include the
+                    participant and dependents.
+                  required:
+                  - personInternalId
+                  - firstName
+                  - middleName
+                  - lastName
+                  - suffix
+                  - relationshipCode
+                  - relationshipType
+                  - relationshipDescription
+                  - age
+                  - birthDate
+                  - gender
+                  - isPregnancyEligible
+                  properties:
+                    personInternalId:
+                      type: string
+                      description: '
+
+                        The identifier of the participant or dependent.
+
+                        '
+                      example: "123456789"
+                    firstName:
+                      type: string
+                      example: John
+                      description: '
+
+                        First name of the person.
+
+                        '
+                    middleName:
+                      type: string
+                      example: Jacob
+                      description: '
+
+                        Middle name of the person.
+
+                        '
+                    lastName:
+                      type: string
+                      example: Doe
+                      description: '
+
+                        Last name of the person.
+
+                        '
+                    suffix:
+                      type: string
+                      example: IV
+                      description: '
+
+                        Suffix of the person. Comes across as entered by the particpant.
+
+                        '
+                    relationshipCode:
+                      type: string
+                      example: C
+                      description: '
+
+                        This holds the code corresponding to the relationship
+
+                        '
+                    relationshipType:
+                      type: string
+                      example: child
+                      description: "\nA code value that can be used for logicial checks for the relationship.\n\n  *'child'\n\
+                        \n  *'spouse'\n\n  *'other'\n"
+                    relationshipDescription:
+                      type: string
+                      example: Child
+                      description: '
+
+                        Identifies the relation of the person. The description presented to the participant.
+
+                        '
+                    age:
+                      type: string
+                      example: "2"
+                      description: '
+
+                        The age of the person.
+
+                        '
+                    birthDate:
+                      type: string
+                      format: date
+                      example: '2016-11-01'
+                      description: '
+
+                        Birth Date of the person. ISO 8601 date format.
+
+                        '
+                    gender:
+                      type: string
+                      example: male
+                      description: "\nThe gender type that can be used for logic checks.\n\n  *'male'\n\n  *'female'\n"
+                    isPregnancyEligible:
+                      type: boolean
+                      example: false
+                      description: '
+
+                        This field shows if the pregnancy related questions need to be shown or not.
+
+                        '
+    answers:
+      type: object
+      description: Provides participant responses to questions.
+      properties:
+        answers:
+          type: array
+          items:
+            type: object
+            description: The questions needed to be asked to estimate the participant plan costs.
+            required:
+            - planId
+            - questions
+            properties:
+              planId:
+                type: string
+                description: '
+
+                  The identifier associated with the estimates.
+
+                  '
+                example: "3500"
+              guidanceType:
+                type: string
+                description: '
+
+                  The guidance type can either be "standardGuidance" or "medicalGuidanceEstimator"
+
+
+                  Default to "standardGuidance" if not present on request body.
+
+                  '
+                example: standardGuidance
+              businessProcessReferenceId:
+                type: string
+                description: '
+
+                  The identifier associated with a business process.
+
+                  '
+                example: "123456789"
+              questionnaireCompletionDate:
+                type: string
+                format: date
+                description: '
+
+                  The completion date of the questions asked of the participant, if present.
+
+                  '
+                example: '2018-11-01'
+              questions:
+                type: array
+                items:
+                  type: object
+                  description: Provides the question information for the participant's responses.
+                  required:
+                  - questionsId
+                  - personInternalId
+                  - answersValue
+                  properties:
+                    questionsId:
+                      type: string
+                      description: '
+
+                        Reference identifier for a question.
+
+                        '
+                      example: "2"
+                    personInternalId:
+                      type: string
+                      description: '
+
+                        The participant or dependent this response is tied to.
+
+                        '
+                      example: "123456789"
+                    estimateType:
+                      type: string
+                      description: '
+
+                        The values used for the estimation. This field can be any one of
+
+
+                        ''nationalAverages'' / ''priorYearUtilization'' / ''participantAnswers'' / ''default'' . Defaults
+                        to ''participantAnswers''  if no value is sent.
+
+                        '
+                      example: priorYearUtilization
+                    answersValue:
+                      type: string
+                      description: '
+
+                        This is the system value for an answer. The datatype is 3 digit number.
+
+                        '
+                      example: "123"
+    healthPlanDesignData:
+      type: object
+      description: Provides health plan design data including medical, dental, vision plan and supplemental plan information.
+      properties:
+        plans:
+          type: array
+          items:
+            type: object
+            description: Individual plan information including options and network details.
+            required:
+            - planId
+            - productType
+            properties:
+              planId:
+                type: string
+                description: Unique identifier for the plan.
+                example: '3500'
+              productType:
+                type: string
+                description: |
+                  Represents what product type this plan belongs to. This field supports the following values:
+                  
+                  * `medical_plan` - When a plan is related to medical coverage.
+                  * `dental_plan` - When a plan is related to dental coverage.
+                  * `vision_plan` - When a plan is related to vision coverage.
+                  * `accident_indemnity` - When a plan is related to accident coverage.
+                  * `hospital_indemnity` - When a plan is related to hospital indemnity coverage.
+                  * `illness_indemnity` - When a plan is related to illness indemnity coverage.
+                  * `basic_accident_indemnity` - When a plan is related to basic accident coverage.
+                  * `basic_hospital_indemnity` - When a plan is related to basic hospital indemnity coverage.
+                  * `basic_illness_indemnity` - When a plan is related to basic illness indemnity coverage.
+                  * `fsa` - When a plan is related to flexible spending account.
+                  * `hsa` - When a plan is related to health savings account.
+                  * `hra` - When a plan is related to health reimbursement account.
+                  * `lpfsa` - When a plan is related to limited purpose flexible spending account.
+                example: "medical_plan"
+              effectiveBeginDate:
+                type: string
+                format: date
+                description: Effective begin date of the plan.
+                example: "2026-01-01"
+              effectiveEndDate:
+                type: string
+                format: date
+                description: Effective end date of the plan.
+                example: "2026-12-31"
+              options:
+                type: array
+                items:
+                  type: object
+                  description: Plan options
+                  properties:
+                    optionId:
+                      type: string
+                      description: Unique identifier for the option.
+                      example: "3503"
+                    optionType:
+                      type: string
+                      description: Type of option (PPO, HMO, DPPO, Vision, etc.).
+                      example: "PPO"
+                    compositePlanDesignId:
+                      type: string
+                      description: Composite plan design identifier.
+                      example: "13545"
+                    coverageId:
+                      type: string
+                      description: Coverage identifier.
+                      example: "3550"
+                    hcCarrierPrcsID:
+                      type: string
+                      description: Health care carrier process identifier.
+                      example: ""
+                    networks:
+                      type: array
+                      items:
+                        type: object
+                        description: Network information including coverage details.
+                        properties:
+                          networkType:
+                            type: string
+                            description: |
+                              Network type indicating coverage tier.
+                                * `in-network`
+                                * `out-of-network`
+                            example: "in-network"
+                          hasPreventiveCare:
+                            type: boolean
+                            nullable: true
+                            description: Indicates whether the plan includes coverage for preventive care services.
+                          coinsurancePercent:
+                            type: integer
+                            nullable: true
+                            description: The percentage of costs a member pays for covered services after meeting the deductible.
+                            example: 20
+                          copayAmount:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: The fixed dollar amount a member pays for covered services, typically due at the time of service.
+                            example: 25.00
+                          individualAnnualDeductibleAmount:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: The amount an individual within a family must pay out-of-pocket for services before the plan begins to pay when deductible is embedded.
+                            example: 1500.00
+                          singleAnnualDeductibleAmount:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: The deductible amount for services before the plan begins to pay when deductible is not embedded (i.e. 'true family') or if different from the individual deductible for single member coverage.
+                            example: 1500.00
+                          familyAnnualDeductibleAmount:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: The total deductible amount that must be paid by all family members combined for services before the plan pays.
+                            example: 3000.00
+                          individualOutOfPocketMaxAmount:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: The maximum amount an individual will pay out-of-pocket for services in a plan year when out-of-pocket limits are embedded.
+                            example: 3000.00
+                          singleOutOfPocketMaxAmount:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: The out-of-pocket maximum for a single individual for services in a plan year when out-of-pocket limits are not embedded (i.e. 'true family') or if different from the individual out-of-pocket limit for single member coverage.
+                            example: 3000.00
+                          familyOutOfPocketMaxAmount:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: The maximum amount a family will pay out-of-pocket for services in a plan year.
+                            example: 6000.00
+                          individualAnnualLimit:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: The annual limit amount for an individual within a plan (e.g., dental annual maximum).
+                            example: 1500.00
+                          familyAnnualLimit:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: The annual limit amount for a family plan (e.g., dental family maximum).
+                            example: 3000.00
+                          lifeTimeLimit:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: The lifetime maximum benefit amount for this network (e.g., orthodontia lifetime max).
+                            example: 2000.00
+                          subscriberWellnessBenefit:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: Wellness benefit amount for the subscriber/employee.
+                            example: 100.00
+                          spouseWellnessBenefit:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: Wellness benefit amount for the spouse.
+                            example: 100.00
+                          childWellnessBenefit:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: Wellness benefit amount for each child.
+                            example: 50.00
+                          wellnessChildLimit:
+                            type: number
+                            format: double
+                            nullable: true
+                            description: Maximum wellness benefit amount for all children combined.
+                            example: 150.00
+                          isCopayDeductible:
+                            type: boolean
+                            nullable: true
+                            description: Indicates whether the copay applies toward the deductible.
+                          onlyCoversEnumeratedServices:
+                            type: boolean
+                            nullable: true
+                            description: Indicates whether the network only covers explicitly listed services.
+                          payOutStartingOn:
+                            type: integer
+                            nullable: true
+                            description: Threshold amount after which the plan begins paying out.
+                            example: 0
+                          services:
+                            type: array
+                            description: |
+                              Array of services covered under this network. Each service represents a specific type of medical, dental, or vision care with flexible attributes that define coverage details such as copayments, coinsurance, deductibles, and coverage limits.
+                            items:
+                              type: object
+                              properties:
+                                serviceType:
+                                  type: string
+                                  description: |
+                                    Type of healthcare service covered under this network.
+
+                                    Medical Service Types:
+
+                                      * `primary_care`
+                                      * `specialist_Visit`
+                                      * `emergency_room_care`
+                                      * `urgent_care`
+                                      * `diagnostic_tests`
+                                      * `hospital_visit`
+                                      * `outpatient_surgery`
+                                      * `childbirth`
+                                      * `childbirth_facility`
+                                      * `childbirth_office_visit`
+                                      * `chiropractic_care`
+                                      * `drugs_generic`
+                                      * `drugs_prefered`
+                                      * `drugs_non_preferred`
+
+                                    Dental Service Types:
+
+                                      * `fillings`
+                                      * `endodontics`
+                                      * `orthodontics`
+
+                                    Vision Service Types:
+
+                                      * `eye_care`
+                                      * `frames`
+                                      * `lenses`
+                                      * `lasik`
+                                  example: "primary_care"
+                                dataElementId:
+                                  type: string
+                                  description: Data element identifier for the service.
+                                  example: "SVC001"
+                                serviceAttributes:
+                                  type: array
+                                  description: |
+                                    Dynamic attributes array that maps all service-specific fields from SAVVI as name-value-type tuples.
+                                    
+                                    Common attribute names:
+                                    
+                                    * `copay`
+                                    * `coinsurance`
+                                    * `is_covered`
+                                    * `is_deductible_waived`
+                                    * `max_coinsurance`
+                                    * `min_coinsurance`
+                                    * `allowance`
+                                    * `discount`
+                                    * `lifetime_limit`
+                                  items:
+                                    type: object
+                                    properties:
+                                      attributeName:
+                                        type: string
+                                        description: Name of the service attribute.
+                                        example: "copay"
+                                      attributeValue:
+                                        description: Value of the service attribute. Can be a number, boolean, string, or null depending on the attribute type.
+                                        example: 20
+                                      attributeType:
+                                        type: string
+                                        description: |
+                                          Data type of the attribute value. Valid values:
+                                          
+                                          * `money`
+                                          * `percent`
+                                          * `boolean`
+                                          * `string`
+                                          * `number`
+                                        example: "percent"
+    healthCareCostSummary:
+      type: object
+      description: Provides data related to health care costs.
+      required:
+      - employerClaimsLayoutType
+      - visionMessageType
+      - healthCareSpendingAccountMessageType
+      - historyLayoutType
+      properties:
+        employerClaimsLayoutType:
+          type: string
+          description: '
+
+            Indicates the employer claims layout type.
+
+
+            Valid values:
+
+
+            * all
+
+
+            * claimsOnly
+
+
+            * premiumOnly
+
+
+            * suppress
+
+            '
+          example: all
+        visionMessageType:
+          type: string
+          description: '
+
+            Indicates the vision plan message display type.
+
+
+            valid values:
+
+
+            * skip
+
+
+            * show
+
+            '
+          example: skip
+        healthCareSpendingAccountMessageType:
+          type: string
+          description: '
+
+            Indicates the health care spending account message display type.
+
+
+            Valid values:
+
+
+            * notEligible
+
+
+            * eligible
+
+
+            * eligibleAndEnrolled
+
+            '
+          example: show
+        historyLayoutType:
+          type: string
+          description: '
+
+            Indicates the health care cost history layout type.
+
+
+            Valid values:
+
+
+            * all
+
+
+            * employeeOnly
+
+
+            * suppress
+
+            '
+          example: employeeOnly
+        customText:
+          type: array
+          items:
+            required:
+            - customTextId
+            - customTextValue
+            type: object
+            properties:
+              customTextId:
+                type: string
+                description: '
+
+                  The identifier for the custom text. This is used for text placement on a page.
+
+                  '
+                example: HCCS-TX-KEY-VL
+              customTextValue:
+                type: string
+                description: '
+
+                  The text key for the custom text. This is used to fetch the appropriate text.
+
+                  '
+                example: CUSTOM
+        planArray:
+          type: array
+          items:
+            type: object
+            description: Provides plan level health care cost data.
+            required:
+            - planId
+            - hasNoCoverageOption
+            - healthCoverageBenefitType
+            - isPreferredVendor
+            - yourPlanPriceAmount
+            - planPriceFormatType
+            - outOfPocketFormatType
+            - asOfDate
+            - annualDeductibleAmount
+            - annualDeductibleFormatType
+            - totalCopayAmount
+            - totalCopayFormatType
+            - employeePriorYearTotalAmount
+            - employeePriorYearFormatType
+            - employerPriorYearTotalAmount
+            - employerPriorYearFormatType
+            - employeeOutOfPocketPriorYearFormatType
+            - employerPaidAmount
+            - employerPaidFormatType
+            - employerPremiumAmount
+            - employerPremiumFormatType
+            properties:
+              planId:
+                type: string
+                description: '
+
+                  Provides the source system plan id for a plan.
+
+                  '
+                example: "1200"
+              hasNoCoverageOption:
+                type: boolean
+                description: '
+
+                  Indicates if the participant has No Coverage in a plan.
+
+                  '
+                example: true
+              healthCoverageBenefitType:
+                type: string
+                description: '
+
+                  Provides the type of health coverage benefit for cost data.
+
+
+                  Valid values:
+
+
+                  * dental
+
+
+                  * medical
+
+
+                  * prescriptionDrug
+
+                  '
+                example: dental
+              carrier:
+                type: string
+                description: '
+
+                  Provides the carrier designation for a plan.
+
+                  '
+                example: "016001"
+              carrierProcesserName:
+                type: string
+                description: '
+
+                  Provides the carrier processer name.
+
+                  '
+                example: Aetna
+              isPreferredVendor:
+                type: boolean
+                description: '
+
+                  Indicates if the vendor is a preferred vendor.
+
+                  '
+                example: false
+              planSingleSignOnValue:
+                type: string
+                description: '
+
+                  Provides the single sign on value for a plan.
+
+                  '
+                example: HmBCBS03HfimSso
+              planWebURL:
+                type: string
+                description: '
+
+                  Provides the web URL link for a plan.
+
+                  '
+                example: www.cigna.com
+              planFootnotePrimary:
+                type: string
+                description: '
+
+                  Provides plan footnote details.
+
+
+                  Valid values:
+
+
+                  * outOfPocketMaximum
+
+                  '
+                example: outOfPocketMaximum
+              yourPlanPriceAmount:
+                type: number
+                format: double
+                description: '
+
+                  Provides the participant''s plan price amount.
+
+                  '
+                example: 1000.75
+              planPriceFormatType:
+                type: string
+                description: '
+
+                  Indicates the plan price format type.
+
+
+                  Valid values are:
+
+
+                  * dashed
+
+
+                  * notApplicable
+
+
+                  * notAvailable
+
+
+                  * trueAmount
+
+
+                  * medical
+
+                  '
+                example: dashed
+              yourPriceFootnotePrimary:
+                type: string
+                description: '
+
+                  Provides primary plan price footnote details.
+
+
+                  Valid values are
+
+
+                  * zeroPrice
+
+                  '
+                example: zeroPrice
+              outOfPocketFormatType:
+                type: string
+                description: '
+
+                  Indicates the out of pocket cost format type.
+
+
+                  Valid values are
+
+
+                  * dashed
+
+
+                  * notApplicable
+
+
+                  * notAvailable
+
+
+                  * trueAmount
+
+                  '
+                example: NotApplicable
+              outOfPocketFootnotePrimary:
+                type: string
+                description: '
+
+                  Provides out of pocket footnote details.
+
+
+                  Valid values are
+
+
+                  * totalCostCurrentPlanYear
+
+                  '
+                example: totalCostCurrentPlanYear
+              asOfDate:
+                type: string
+                description: '
+
+                  Provides the "as of" date for cost data.
+
+                  '
+                example: 01-01-1991
+              annualDeductibleAmount:
+                type: number
+                format: double
+                description: '
+
+                  Provides the annual deductible amount.
+
+                  '
+                example: 1000.75
+              annualDeductibleFormatType:
+                type: string
+                description: '
+
+                  Indicates the annual deductible format type.
+
+
+                  Valid values are
+
+
+                  * dashed
+
+
+                  * notApplicable
+
+
+                  * notAvailable
+
+
+                  * trueAmount
+
+                  '
+                example: NotAvailable
+              totalCopayAmount:
+                type: number
+                format: double
+                description: '
+
+                  Provides the total copay amount.
+
+                  '
+                example: 1000.75
+              totalCopayFormatType:
+                type: string
+                description: '
+
+                  Indicates the total copay format type.
+
+
+                  Valid values are
+
+
+                  * dashed
+
+
+                  * notApplicable
+
+
+                  * notAvailable
+
+
+                  * trueAmount
+
+                  '
+                example: trueAmount
+              employeePriorYearTotalAmount:
+                type: number
+                format: double
+                description: '
+
+                  Provides the prior year total employee cost amount.
+
+                  '
+                example: 1000.75
+              employeePriorYearFormatType:
+                type: string
+                description: '
+
+                  Indicates the prior year format type.
+
+
+                  Valid values are
+
+
+                  * dashed
+
+
+                  * notApplicable
+
+
+                  * notAvailable
+
+
+                  * trueAmount
+
+                  '
+                example: dashed
+              employeePriorYearFootnote:
+                type: string
+                description: '
+
+                  Provides employee prior year footnote details.
+
+
+                  Valid values:
+
+
+                  * employeePlanPrice
+
+                  '
+                example: employeePlanPrice
+              employerPriorYearTotalAmount:
+                type: number
+                format: double
+                description: '
+
+                  Provides the employer prior year total amount.
+
+                  '
+                example: 1000.75
+              employerPriorYearFormatType:
+                type: string
+                description: '
+
+                  Indicates the employer prior year format type.
+
+
+                  Valid values are
+
+
+                  * dashed
+
+
+                  * notApplicable
+
+
+                  * notAvailable
+
+
+                  * trueAmount
+
+                  '
+                example: NotApplicable
+              employeeOutOfPocketPriorYearFormatType:
+                type: string
+                description: '
+
+                  Indicates the employee out of pocket prior year format type.
+
+
+                  Valid values are
+
+
+                  * dashed
+
+
+                  * notApplicable
+
+
+                  * notAvailable
+
+
+                  * trueAmount
+
+                  '
+                example: NotAvailable
+              employerPaidAmount:
+                type: number
+                format: double
+                description: '
+
+                  Provides the employer paid amount.
+
+                  '
+                example: 1000.75
+              employerPaidFormatType:
+                type: string
+                description: '
+
+                  Indicates the employer paid format type.
+
+
+                  Valid values are
+
+
+                  * dashed
+
+
+                  * notApplicable
+
+
+                  * notAvailable
+
+
+                  * trueAmount
+
+                  '
+                example: trueAmount
+              employerPaidFootnotePrimary:
+                type: string
+                description: '
+
+                  Provides primary employer paid amount footnote details.
+
+
+                  Valid values are
+
+
+                  * totalCostCurrentPlanYear
+
+
+                  * budgetedRate
+
+                  '
+                example: totalCostCurrentPlanYear
+              employerPaidFootnoteSecondary:
+                type: string
+                description: '
+
+                  Provides secondary employer paid amount footnote details.
+
+
+                  Valid values are
+
+
+                  * budgetedRate
+
+                  '
+                example: budgetedRate
+              employerPremiumAmount:
+                type: number
+                format: double
+                description: '
+
+                  Provides the employer premium amount.
+
+                  '
+                example: 1000.75
+              employerPremiumFormatType:
+                type: string
+                description: '
+
+                  Provides the employer premium format type.
+
+
+                  Valid values are
+
+
+                  * dashed
+
+
+                  * notApplicable
+
+
+                  * notAvailable
+
+
+                  * trueAmount
+
+
+                  * medical
+
+                  '
+                example: medical
+              detailFieldArray:
+                type: array
+                items:
+                  type: object
+                  description: Provides cost data for detail fields.
+                  required:
+                  - detailType
+                  - detailFieldAmount
+                  - detailFieldFormatType
+                  - detailFieldPriorYearAmount
+                  - detailFieldPriorYearFormatType
+                  properties:
+                    detailType:
+                      type: string
+                      description: '
+
+                        Provides the detail field type.
+
+
+                        Valid values are
+
+
+                        * medicalDeductible
+
+
+                        * primaryCareProviderOfficeVisit
+
+
+                        * specialistOfficeVisit
+
+
+                        * outpatientCare
+
+
+                        * inpatientCare
+
+
+                        * emergencyCare
+
+
+                        * otherServices
+
+
+                        * notCoveredByMedicalPlan
+
+
+                        * prescriptionDeductible
+
+
+                        * retailGeneric
+
+
+                        * retailBrand
+
+
+                        * mailOrderGeneric
+
+
+                        * mailOrderBrand
+
+
+                        * notCoveredByPrescriptionPlan
+
+
+                        * dentalDeductible
+
+
+                        * preventiveCare
+
+
+                        * basicServices
+
+
+                        * majorServices
+
+
+                        * orthodontia
+
+
+                        * notCoveredByDentalPlan
+
+                        '
+                      example: outpatientCare
+                    detailFieldAmount:
+                      type: number
+                      format: double
+                      description: '
+
+                        Provides the detail field amount.
+
+                        '
+                      example: 1000.75
+                    detailFieldFormatType:
+                      type: string
+                      description: '
+
+                        Provides the detail field format type.
+
+
+                        Valid values are
+
+
+                        * dashed
+
+
+                        * notApplicable
+
+
+                        * notAvailable
+
+
+                        * trueAmount
+
+                        '
+                      example: notApplicable
+                    detailFieldPriorYearAmount:
+                      type: number
+                      format: double
+                      description: '
+
+                        Provides the detail field prior year amount.
+
+                        '
+                      example: 1000.75
+                    detailFieldPriorYearFormatType:
+                      type: string
+                      description: '
+
+                        Indicates the detail field prior year format type.
+
+
+                        Valid values are
+
+
+                        * dashed
+
+
+                        * notApplicable
+
+
+                        * notAvailable
+
+
+                        * trueAmount
+
+                        '
+                      example: notAvailable
+servers:
+- url: http://localhost:8443/api
+  description: Local Development environment
+- url: https://api-dv.ap.alight.com/api
+  description: Development environment
+- url: https://api-qa.ap.alight.com/api
+  description: Quality Assurance environment
+- url: https://api-int-ste.euw-dev.aws.alight.com/api
+  description: Stress Test environment
+- url: https://api-qc.ap.alight.com/api
+  description: Quality Control environment
+- url: https://api.ap.alight.com/api
+  description: Production environment
+tags:
+- name: Health Care Cost Summary
+  description: Health Care Cost Summary operations related to health management
+- name: Health Costs
+  description: Health Costs operations related to health management
+- name: Health Plan Design
+  description: Health Plan Design operations for retrieving plan design data for SAVVI integration
+- name: Person Health Guidance
+  description: Person Health Guidance operations related to person management

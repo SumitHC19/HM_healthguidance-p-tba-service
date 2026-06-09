@@ -1,0 +1,42 @@
+{
+  "o7615082PlanId" : 3500,
+  "o7615082EnrlActRefId" : 123456789,
+  "o7615082QuesCpltDt" : "2019-02-18",
+  "o7615082IsPriorCvCd" : "true",
+  "o7615082SvutilArCt" : 1,
+  "o7615082DpndArCt" : 1,
+  "o7615082Filler1Ct" : 1,
+  "o7615082SvutilAr" : [{
+      "o7615082CmQuesId" : 12,
+      "o7615082QuesType" : "emergencyRoom",
+      "o7615082CmLblTx" : "Emergency room visits",
+      "o7615082AnsType" : "integer",
+      "o7615082SvAnsArCt" : 1,
+      "o7615082Filler2Ct" : 0,
+      "o7615082SvAnsAr" : [{
+          "o7615082CvPrsnIntnId" : 111111111,
+          "o7615082CstmSvQy" : 0,
+          "o7615082PrevSvQy" : 1,
+          "o7615082NtnlSvQy" : 1,
+          "o7615082MeeEstmCd" : "priorYearUtilization",
+          "o7615082Filler3Ct" : 0
+        }],
+      "o7615082Filler4Ct" : 0
+    }],
+  "o7615082DpndAr" : [{
+      "o7615082CovPrsnIntnId" : 111111111,
+      "o7615082FrstNm" : "Anakin",
+      "o7615082MiddleNm" : "Jedi",
+      "o7615082LastNm" : "skywalker",
+      "o7615082LastSuffix" : "suffix",
+      "o7615082RltnCd" : "S",
+      "o7615082RltnDescTx" : "Spouse",
+      "o7615082RltnTrnlTx" : "Spouse",
+      "o7615082AgeQy" : 52.0,
+      "o7615082BrthDt" : "1970-07-11",
+      "o7615082SexCd" : "M",
+      "o7615082MtrnEligCd" : false,
+      "o7615082Filler5Ct" : 0
+    }],
+  "o7615082Filler6Ct" : 0
+}

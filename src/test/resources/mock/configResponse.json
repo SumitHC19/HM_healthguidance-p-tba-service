@@ -1,0 +1,15 @@
+{
+  "consumerBrokerId": "DomainTestUser",
+  "consumerDescription": "Broker User ID for domain testing",
+  "accessDomains": [
+    "*"
+  ],
+  "consumerProperties": {
+    "prodMirrorRestricted": "true",
+    "descriptiveFaults": "true",
+    "nonConsentingRestricted": "true",
+    "useWlcdTBAConfig": "true",
+    "dataSrcChnlCd": "PORTAL"
+  },
+  "alphaClientAllowed": false
+}

@@ -1,0 +1,65 @@
+{
+    "o6557082ErDsplCdTx": "claimsOnly",
+    "o6557082VsnDsplCdTx": "show",
+    "o6557082HcsaDsplCdTx": "eligible",
+    "o6557082HstrDsplCdTx": "all",
+    "o6557082HccsplandataarCt": 1,
+    "o6557082SkipCt": 0,
+    "o6557082CstmtextArCt": 1,
+    "o6557082Filler2Ct": 0,
+    "o6557082Filler8Ct": 0,
+    "o6557082CstmtextapiAr": [
+        {
+          "o6557082CstmTextId": "HCCS-TX-KEY-VL",
+          "o6557082CstmVlTx": "CUSTOM",
+          "o6557082Filler5Ct": 0
+        }
+      ],
+    "o6557082HccsplandataapiAr": [
+        {
+            "o6557082PlanId": "3500",
+            "o6557082NoCvOptCd": false,
+            "o6557082HccvbnfttypecdTx": "medical",
+            "o6557082CarrCd": "001000",
+            "o6557082CarrPrcsNm": "Aetna Life Insurance Company",
+            "o6557082PrfdVndrCd": false,
+            "o6557082PlanSsoVlTx": "HmAetnaTPSI02",
+            "o6557082PlanWebUrlTx": "https: //www.aetna.com/aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbb",
+            "o6557082PlanFtnt1Cd": "outOfPocketMaximum",
+            "o6557082YourPlanPrAt": 0.0,
+            "o6557082PlanPrDsplCdTx": "trueAmount",
+            "o6557082YourPrFtnt1Cd": "zeroPrice",
+            "o6557082OopDsplCdTx": "trueAmount",
+            "o6557082OopFtnt1Cd": "totalCostCurrentPlanYear",
+            "o6557082AsOfDt": "2024-01-01",
+            "o6557082AnnDedAt": 0.0,
+            "o6557082AnnDedDsplCdTx": "trueAmount",
+            "o6557082TotCpayAt": 0.0,
+            "o6557082TotcpayDsplCdTx": "trueAmount",
+            "o6557082EePryrTotAt": 0.0,
+            "o6557082EePryrDsplCdTx": "trueAmount",
+            "o6557082EePryrFtnt1Cd": "employeePlanPrice",
+            "o6557082ErPryrTotAt": 0.0,
+            "o6557082ErPryrDsplCdTx": "trueAmount",
+            "o6557082EeooppryrdsplcdTx": "trueAmount",
+            "o6557082ErPdAt": 0.0,
+            "o6557082ErPdDsplCdTx": "trueAmount",
+            "o6557082ErPdFtnt1Cd": "budgetedRate",
+            "o6557082ErPdFtnt2Cd": "budgetedRate",
+            "o6557082ErPremAt": 0.0,
+            "o6557082ErPremDsplCdTx": "dashed",
+            "o6557082DtlfldapiArCt": 1,
+            "o6557082Filler3Ct": 0,
+            "o6557082DtlfldapiAr": [
+                {
+                    "o6557082DtlFldCdTx": "medicalDeductible",
+                    "o6557082DtlFldAt": 0.0,
+                    "o6557082DtlFldDsplCdTx": "trueAmount",
+                    "o6557082HstrDtlFldAt": 0.0,
+                    "o6557082HstrdtlfldDsplTx": "trueAmount",
+                    "o6557082Filler4Ct": 0
+                }
+            ]
+        }
+    ]
+}

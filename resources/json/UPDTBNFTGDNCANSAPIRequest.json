@@ -1,0 +1,13 @@
+{
+  "cm02ApiActRefNmbrId" : 0,
+  "cm02ApiPlanId" : 0,
+  "cm02ApiCpltDt" : "1800-01-01",
+  "cm02ApiDpndsvutilarCt" : 0,
+  "cm02ApiDpndsvutilar" : [{
+      "cm02ApiCvPrsnIntnId" : 0,
+      "cm02ApiCmSvId" : 0,
+      "cm02ApiSvQy" : 0,
+      "cm02ApiFiller1Cd" : false
+    }],
+  "cm02ApiFiller2Cd" : false
+}

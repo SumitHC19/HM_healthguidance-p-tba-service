@@ -1,0 +1,14 @@
+spring:
+  application:
+# Name of service and given value will be used while registering service in Consul
+    name: healthguidance-p-tba
+# Consul configuration to register the service. Below configuration must be provided if Application.java uses @EnableDiscoveryClient annotation.
+  cloud:
+    bus:
+      enabled: false
+    discovery:
+      enabled: false
+    consul:
+      enabled: false
+      config:
+        enabled: false

@@ -1,0 +1,25 @@
+{
+    "consumerBrokerId": "*",
+    "clientLabelCode": "19941",
+    "testCfg": "@AMB",
+    "resource": "*",
+    "cicsTranId": "@AMB",
+    "tbaSchemaName": "T1CMPA0M",
+    "tbaVersion": "R4",
+    "cicsProgramName": "BA4SSRVC",
+    "ybrReleaseVersion": "5X12",
+    "tbaEditsDefaultMessage": "An unexpected error has occurred.  Please call the Benefits Center.",
+    "dataSystem": {
+        "dataSystemId": "DGT1",
+        "ctgUrl": "dgqxe.hewitt.com:20060",
+        "db2Url": "jdbc:db2://dsndgt1.hewitt.com:4100/HALSDBT1",
+        "db2JndiName": "jdbc/hasbro/DBT1",
+        "zosConnectBaseUrl": "https://localhost:8090/zosConnect/services/"
+    },
+    "zosConnect": {
+        "connectTimeout": 5000,
+        "socketTimeout": 30000,
+        "operationName": "tbaV4CicsChannelOperation",
+        "targetUrl": "https://localhost:8090/zosConnect/services/tbaV4CicsChannel?action=invoke"
+    }
+}

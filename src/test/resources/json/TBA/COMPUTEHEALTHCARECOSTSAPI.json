@@ -1,0 +1,28 @@
+{
+  "oapi04ZipCd" : "12345",
+  "oapi04PlanId" : 3500,
+  "oapi04QuesCpltDt" : "2019-03-22",
+  "oapi04MeeEstmCd" : "PRIR-YR",
+  "oapi04PlanYyBegdt" : "2019-01-01",
+  "oapi04OptArCt" : 1,
+  "oapi04Filler1Ct" : 0,
+  "oapi04OptAr" : [{
+      "oapi04OptId" : 3501,
+      "oapi04CvCatId" : 240,
+      "oapi04TotPrAt" : 1500.00,
+      "oapi04TotCrAt" : 120.00,
+      "oapi04PptSaAvlbBalAt" : 10.00,
+      "oapi04DedAt" : 6000.00,
+      "oapi04CpayOfcAt" : 10.00,
+      "oapi04CpayRxAt" : 10.00,
+      "oapi04CpayEcAt" : 6000.00,
+      "oapi04MdclUsgAt" : 10.00,
+      "oapi04RxUsgAt" : 10.00,
+      "oapi04OthrExpnAt" : 10.00,
+      "oapi04TotEeCostAt" : 7380.00,
+      "oapi04OopStblAt" : 6000.00,
+      "oapi04NetPrAt" : 1380.00,
+      "oapi04Filler2Ct" : 0
+    }],
+  "oapi04Filler3Ct" : 0
+}

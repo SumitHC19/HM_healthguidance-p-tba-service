@@ -1,0 +1,1204 @@
+{
+	"info": {
+		"_postman_id": "77a0079f-c463-4f37-b029-c7026e6e8a05",
+		"name": "Automated_HM_healthguidance-p-tba-service-Team_Tango_Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39765279",
+		"_collection_link": "https://alight.postman.co/workspace/HM-Collections~92f46792-94e5-40d4-98ee-9e13d969d1d4/collection/39765279-77a0079f-c463-4f37-b029-c7026e6e8a05?action=share&source=collection_link&creator=39765279"
+	},
+	"item": [
+		{
+			"name": "Pre-Test",
+			"item": [
+				{
+					"name": "Get Service Version",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"get service version - pretest\", function() {",
+									"   pm.response.to.have.status(200);",
+									"   var jsonData = pm.response.json();",
+									"   let serviceName = jsonData.Metadata.ServiceName;",
+									"   let serviceVersion = jsonData.Environments[pm.environment.get('targetEnvironmentName')].Service.ImageVersion;",
+									"   pm.globals.set('serviceName', serviceName);",
+									"   pm.globals.set('serviceVersion', serviceVersion);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{githubToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://raw.githubusercontent.com/AlightEngineering/app-deployment-ecs/main/src/deployments/{{serviceName}}.json",
+							"protocol": "https",
+							"host": [
+								"raw",
+								"githubusercontent",
+								"com"
+							],
+							"path": [
+								"AlightEngineering",
+								"app-deployment-ecs",
+								"main",
+								"src",
+								"deployments",
+								"{{serviceName}}.json"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Step1: Access Token",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// pm.globals.set(\"brokerUserId\", \"Portal\");\r",
+									"// pm.globals.set(\"clientId\", \"19968\");\r",
+									"// pm.globals.set(\"testCfg\", \"#EHB\");\r",
+									"// pm.globals.set(\"subjectType\", \"platformInternalId\");\r",
+									"// pm.globals.set(\"subjectId\", \"900001038\");\r",
+									"// // pm.globals.set(\"subjectType\", \"platformInternalId\");\r",
+									"// // pm.globals.set(\"subjectId\", \"384100041\");\r",
+									"// pm.globals.set(\"businessProcessReferenceId\", \"340462181\");\r",
+									"\r",
+									"// pm.globals.set(\"brokerUserId\", \"DomainTestUser\");\r",
+									"// pm.globals.set(\"clientId\", \"19968\");\r",
+									"// pm.globals.set(\"testCfg\", \"BZAB\");\r",
+									"// pm.globals.set(\"subjectType\", \"PlatformInternalId\");\r",
+									"// pm.globals.set(\"subjectId\", \"103131015\");\r",
+									"// pm.globals.set(\"businessProcessReferenceId\", \"487620050\");\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"postman.setGlobalVariable(\"accessToken\", jsonData.access_token); ",
+									"tests[\"Status code is 200\"] = responseCode.code === 200;",
+									"",
+									"",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "username",
+									"value": "gSRyilT-J5",
+									"type": "string"
+								},
+								{
+									"key": "password",
+									"value": "6VAzlC~B1G",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{Authorization}}",
+								"disabled": true
+							},
+							{
+								"key": "",
+								"value": "",
+								"disabled": true
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "https://api-int.euw-dev.aws.alight.com/api/oauth/token",
+							"protocol": "https",
+							"host": [
+								"api-int",
+								"euw-dev",
+								"aws",
+								"alight",
+								"com"
+							],
+							"path": [
+								"api",
+								"oauth",
+								"token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Test",
+			"item": [
+				{
+					"name": "Structural validation and Valid values",
+					"item": [
+						{
+							"name": "Step2: Start Session For Person",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"postman.setGlobalVariable(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));",
+											"tests[\"Status code is 200\"] = responseCode.code === 200;",
+											"",
+											"//pm.environment.set(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));",
+											"",
+											"",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"pm.globals.set(\"urlLifeCycle\", \"INT\"); // local, INT, QA, QC, PROD \r",
+											"pm.globals.set(\"brokerUserId\", \"Portal\");\r",
+											"pm.globals.set(\"clientId\", \"19968\");\r",
+											"pm.globals.set(\"testCfg\", \"BZVB\");\r",
+											"pm.globals.set(\"subjectType\", \"platformExternalId\");\r",
+											"pm.globals.set(\"subjectId\", \"529800101\");\r",
+											"// pm.globals.set(\"subjectType\", \"platformInternalId\");\r",
+											"\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/x-www-form-urlencoded"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "brokerUserId",
+											"value": "{{brokerUserId}}",
+											"type": "text"
+										},
+										{
+											"key": "clientId",
+											"value": "{{clientId}}",
+											"type": "text"
+										},
+										{
+											"key": "sessionId",
+											"value": "{{sessionId}}",
+											"type": "text"
+										},
+										{
+											"key": "subjectId",
+											"value": "{{subjectId}}",
+											"type": "text"
+										},
+										{
+											"key": "subjectType",
+											"value": "{{subjectType}}",
+											"type": "text"
+										},
+										{
+											"key": "idMapping",
+											"value": "[\n    {\n        \"clientId\": \"{{clientId}}\",\n        \"systemInstanceId\": \"\",\n        \"sourceTestCfg\": \"{{testCfg}}\",\n        \"platformInternalId\": \"{{subjectId}}\",\n        \"platformExternalId\": \"{{subjectId}}\"\n    }\n]",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "https://api-int.euw-dev.aws.alight.com/api/session/startSessionForPerson",
+									"protocol": "https",
+									"host": [
+										"api-int",
+										"euw-dev",
+										"aws",
+										"alight",
+										"com"
+									],
+									"path": [
+										"api",
+										"session",
+										"startSessionForPerson"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "healthGuidance/healthCareCostSummary",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"tests[\"Status code is 200\"] = responseCode.code === 200;\r",
+											"\r",
+											"\r",
+											"//*******   Schema Object *********//\r",
+											"\r",
+											"\r",
+											"const schema = {\r",
+											"  \r",
+											"  \"type\": \"object\",\r",
+											"  \"properties\": {\r",
+											"    \"employerClaimsLayoutType\": {\r",
+											"      \"type\": \"string\"\r",
+											"    },\r",
+											"    \"visionMessageType\": {\r",
+											"      \"type\": \"string\"\r",
+											"    },\r",
+											"    \"healthCareSpendingAccountMessageType\": {\r",
+											"      \"type\": \"string\"\r",
+											"    },\r",
+											"    \"historyLayoutType\": {\r",
+											"      \"type\": \"string\"\r",
+											"    },\r",
+											"    \"planArray\": {\r",
+											"      \"type\": \"array\",\r",
+											"      \"items\": {\r",
+											"        \"type\": \"object\",\r",
+											"        \"properties\": {\r",
+											"          \"planId\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"hasNoCoverageOption\": {\r",
+											"            \"type\": \"boolean\"\r",
+											"          },\r",
+											"          \"healthCoverageBenefitType\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"carrier\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"carrierProcesserName\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"isPreferredVendor\": {\r",
+											"            \"type\": \"boolean\"\r",
+											"          },\r",
+											"          \"planWebURL\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"planFootnotePrimary\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"yourPlanPriceAmount\": {\r",
+											"            \"type\": \"number\"\r",
+											"          },\r",
+											"          \"planPriceFormatType\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"outOfPocketFormatType\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"asOfDate\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"annualDeductibleAmount\": {\r",
+											"            \"type\": \"number\"\r",
+											"          },\r",
+											"          \"annualDeductibleFormatType\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"totalCopayAmount\": {\r",
+											"            \"type\": \"number\"\r",
+											"          },\r",
+											"          \"totalCopayFormatType\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"employeePriorYearTotalAmount\": {\r",
+											"            \"type\": \"number\"\r",
+											"          },\r",
+											"          \"employeePriorYearFormatType\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"employerPriorYearTotalAmount\": {\r",
+											"            \"type\": \"number\"\r",
+											"          },\r",
+											"          \"employerPriorYearFormatType\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"employeeOutOfPocketPriorYearFormatType\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"employerPaidAmount\": {\r",
+											"            \"type\": \"number\"\r",
+											"          },\r",
+											"          \"employerPaidFormatType\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"employerPremiumAmount\": {\r",
+											"            \"type\": \"number\"\r",
+											"          },\r",
+											"          \"employerPremiumFormatType\": {\r",
+											"            \"type\": \"string\"\r",
+											"          },\r",
+											"          \"detailFieldArray\": {\r",
+											"            \"type\": \"array\",\r",
+											"            \"items\": {\r",
+											"              \"type\": \"object\",\r",
+											"              \"properties\": {\r",
+											"                \"detailType\": {\r",
+											"                  \"type\": \"string\"\r",
+											"                },\r",
+											"                \"detailFieldAmount\": {\r",
+											"                  \"type\": \"number\"\r",
+											"                },\r",
+											"                \"detailFieldFormatType\": {\r",
+											"                  \"type\": \"string\"\r",
+											"                },\r",
+											"                \"detailFieldPriorYearAmount\": {\r",
+											"                  \"type\": \"number\"\r",
+											"                },\r",
+											"                \"detailFieldPriorYearFormatType\": {\r",
+											"                  \"type\": \"string\"\r",
+											"                }\r",
+											"              },\r",
+											"              \"required\": [\r",
+											"                \"detailType\",\r",
+											"                \"detailFieldAmount\",\r",
+											"                \"detailFieldFormatType\",\r",
+											"                \"detailFieldPriorYearAmount\",\r",
+											"                \"detailFieldPriorYearFormatType\"\r",
+											"              ]\r",
+											"            }\r",
+											"          },\r",
+											"          \"planSingleSignOnValue\": {\r",
+											"            \"type\": \"string\"\r",
+											"          }\r",
+											"        },\r",
+											"        \"required\": [\r",
+											"          \"planId\",\r",
+											"          \"hasNoCoverageOption\",\r",
+											"          \"healthCoverageBenefitType\",\r",
+											"          \"carrier\",\r",
+											"          \"carrierProcesserName\",\r",
+											"          \"isPreferredVendor\",\r",
+											"          \"planWebURL\",\r",
+											"          \"yourPlanPriceAmount\",\r",
+											"          \"planPriceFormatType\",\r",
+											"          \"outOfPocketFormatType\",\r",
+											"          \"asOfDate\",\r",
+											"          \"annualDeductibleAmount\",\r",
+											"          \"annualDeductibleFormatType\",\r",
+											"          \"totalCopayAmount\",\r",
+											"          \"totalCopayFormatType\",\r",
+											"          \"employeePriorYearTotalAmount\",\r",
+											"          \"employeePriorYearFormatType\",\r",
+											"          \"employerPriorYearTotalAmount\",\r",
+											"          \"employerPriorYearFormatType\",\r",
+											"          \"employeeOutOfPocketPriorYearFormatType\",\r",
+											"          \"employerPaidAmount\",\r",
+											"          \"employerPaidFormatType\",\r",
+											"          \"employerPremiumAmount\",\r",
+											"          \"employerPremiumFormatType\",\r",
+											"          \"detailFieldArray\"\r",
+											"        ]\r",
+											"      }\r",
+											"    }\r",
+											"  },\r",
+											"  \"required\": [\r",
+											"    \"employerClaimsLayoutType\",\r",
+											"    \"visionMessageType\",\r",
+											"    \"healthCareSpendingAccountMessageType\",\r",
+											"    \"historyLayoutType\"\r",
+											"  ]\r",
+											"}\r",
+											"\r",
+											"\r",
+											"//*******   Schema Validation *********//\r",
+											"\r",
+											"pm.test(\"Schema Validation is done successfully\", () => {\r",
+											"    pm.response.to.have.jsonSchema(schema);\r",
+											"});\r",
+											"\r",
+											"\r",
+											"\r",
+											"\r",
+											"//*******  Addedd checks for fields -valid values *********//\r",
+											"\r",
+											"\r",
+											"const res=pm.response.json()\r",
+											"pm.test(\"Valid values for employerClaimsLayoutType\", () => {\r",
+											"    pm.expect(res.employerClaimsLayoutType).to.be.oneOf([\"all\",\"claimsOnly\",\"premiumOnly\",\"suppress\"]);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Valid values for visionMessageType\", () => {\r",
+											"    pm.expect(pm.response.json().visionMessageType).to.be.oneOf([\"skip\",\"show\"]);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Valid values for healthCareSpendingAccountMessageType\", () => {\r",
+											"    pm.expect(res.healthCareSpendingAccountMessageType).to.be.oneOf([\"notEligible\",\"eligible\",\"eligibleAndEnrolled\"]);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Valid values for historyLayoutType\", () => {\r",
+											"    pm.expect(res.historyLayoutType).to.be.oneOf([\"all\",\"employeeOnly\",\"suppress\"]);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Valid values for healthCoverageBenefitType \", () => {\r",
+											"  res.planArray.forEach(planArrays => \r",
+											"    pm.expect(planArrays.healthCoverageBenefitType).to.be.oneOf([\"dental\",\"medical\",\"prescriptionDrug\"]));\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Valid values for planPriceFormatType \", () => {\r",
+											"  res.planArray.forEach(planArrays => \r",
+											"    pm.expect(planArrays.planPriceFormatType).to.be.oneOf([\"dashed\",\"notApplicable\",\"notAvailable\",\"trueAmount\",\"medical\"]));\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Valid values for outOfPocketFormatType \", () => {\r",
+											"  res.planArray.forEach(planArrays => \r",
+											"    pm.expect(planArrays.outOfPocketFormatType).to.be.oneOf([\"dashed\",\"notApplicable\",\"notAvailable\",\"trueAmount\"]));\r",
+											"});\r",
+											"\r",
+											"\r",
+											"pm.test(\"Valid values for totalCopayFormatType \", () => {\r",
+											"  res.planArray.forEach(planArrays => \r",
+											"    pm.expect(planArrays.totalCopayFormatType).to.be.oneOf([\"dashed\",\"notApplicable\",\"notAvailable\",\"trueAmount\"]));\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Valid values for employeePriorYearFormatType \", () => {\r",
+											"  res.planArray.forEach(planArrays => \r",
+											"    pm.expect(planArrays.employeePriorYearFormatType).to.be.oneOf([\"dashed\",\"notApplicable\",\"notAvailable\",\"trueAmount\"]));\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Valid values for employeeOutOfPocketPriorYearFormatType \", () => {\r",
+											"  res.planArray.forEach(planArrays => \r",
+											"    pm.expect(planArrays.employeeOutOfPocketPriorYearFormatType).to.be.oneOf([\"dashed\",\"notApplicable\",\"notAvailable\",\"trueAmount\"]));\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Valid values for employerPaidFormatType \", () => {\r",
+											"  res.planArray.forEach(planArrays => \r",
+											"    pm.expect(planArrays.employerPaidFormatType).to.be.oneOf([\"dashed\",\"notApplicable\",\"notAvailable\",\"trueAmount\"]));\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Valid values for employerPremiumFormatType \", () => {\r",
+											"  res.planArray.forEach(planArrays => \r",
+											"    pm.expect(planArrays.employerPremiumFormatType).to.be.oneOf([\"dashed\",\"notApplicable\",\"notAvailable\",\"trueAmount\"]));\r",
+											"});\r",
+											"\r",
+											"\r",
+											"\r",
+											"pm.test(\"Valid values for detailFieldArray \", () => \r",
+											"{\r",
+											"  res.planArray.forEach(planArrays => {\r",
+											"      planArrays.detailFieldArray.forEach(detailFieldArrays => \r",
+											"          pm.expect(detailFieldArrays.detailType).to.be.oneOf([\"outpatientCare\",\"medicalDeductible\",\"primaryCareProviderOfficeVisit\",\"specialistOfficeVisit\",\"inpatientCare\",\"emergencyCare\",\"otherServices\",\"notCoveredByMedicalPlan\",\"prescriptionDeductible\",\"retailGeneric\",\"retailBrand\",\"mailOrderGeneric\",\"mailOrderBrand\",\"notCoveredbyPrescriptionPlan\",\"dentalDeductible\",\"preventiveCare\",\"basicServices\",\"majorServices\",\"orthodontia\",\"notCoveredByDentalPlan\"]));\r",
+											"      \r",
+											"      \r",
+											"  }\r",
+											"  )\r",
+											"    \r",
+											"});\r",
+											"\r",
+											"\r",
+											"pm.test(\"Valid values for detailFieldFormatType \", () => \r",
+											"{\r",
+											"  res.planArray.forEach(planArrays => {\r",
+											"      planArrays.detailFieldArray.forEach(detailFieldArrays => \r",
+											"          pm.expect(detailFieldArrays.detailFieldFormatType).to.be.oneOf([\"dashed\",\"notApplicable\",\"notAvailable\",\"trueAmount\"]));\r",
+											"      \r",
+											"      \r",
+											"  }\r",
+											"  )\r",
+											"    \r",
+											"});\r",
+											"\r",
+											"pm.test(\"Valid values for detailFieldPriorYearFormatType \", () => \r",
+											"{\r",
+											"  res.planArray.forEach(planArrays => {\r",
+											"      planArrays.detailFieldArray.forEach(detailFieldArrays => \r",
+											"          pm.expect(detailFieldArrays.detailFieldPriorYearFormatType).to.be.oneOf([\"dashed\",\"notApplicable\",\"notAvailable\",\"trueAmount\"]));\r",
+											"      \r",
+											"      \r",
+											"  }\r",
+											"  )\r",
+											"    \r",
+											"});\r",
+											"\r",
+											"\r",
+											"\r",
+											"\r",
+											"\r",
+											"\r",
+											"\r",
+											"\r",
+											"\r",
+											"\r",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}"
+									},
+									{
+										"key": "alightPersonSessionToken",
+										"value": "{{alightPersonSessionToken}}"
+									},
+									{
+										"key": "alightRequestHeader",
+										"value": "{\"clientId\":\"{{clientId}}\",\"subjectId\":\"{{subjectId}}\",\"subjectType\":\"{{subjectType}}\"}"
+									}
+								],
+								"url": {
+									"raw": "https://api-int.euw-dev.aws.alight.com/api/p/tba/healthguidance/healthCareCostSummary",
+									"protocol": "https",
+									"host": [
+										"api-int",
+										"euw-dev",
+										"aws",
+										"alight",
+										"com"
+									],
+									"path": [
+										"api",
+										"p",
+										"tba",
+										"healthguidance",
+										"healthCareCostSummary"
+									],
+									"query": [
+										{
+											"key": "effectiveDate",
+											"value": "2024-11-25",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "TC-01- Validating medical only",
+					"item": [
+						{
+							"name": "Step2: Start Session For Person",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"postman.setGlobalVariable(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));",
+											"tests[\"Status code is 200\"] = responseCode.code === 200;",
+											"",
+											"//pm.environment.set(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));",
+											"",
+											"",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"pm.globals.set(\"urlLifeCycle\", \"INT\"); // local, INT, QA, QC, PROD \r",
+											"pm.globals.set(\"brokerUserId\", \"Portal\");\r",
+											"pm.globals.set(\"clientId\", \"19968\");\r",
+											"pm.globals.set(\"testCfg\", \"BZVB\");\r",
+											"pm.globals.set(\"subjectType\", \"platformExternalId\");\r",
+											"pm.globals.set(\"subjectId\", \"529800101\");\r",
+											"// pm.globals.set(\"subjectType\", \"platformInternalId\");\r",
+											"// pm.globals.set(\"subjectId\", \"384100041\");\r",
+											"pm.globals.set(\"businessProcessReferenceId\", \"340462181\");\r",
+											"\r",
+											"\r",
+											"// 890900077 - Dental\r",
+											"\r",
+											"//890900076- no dental\r",
+											"\r",
+											"//989197591- 3 coverages\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/x-www-form-urlencoded"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "brokerUserId",
+											"value": "{{brokerUserId}}",
+											"type": "text"
+										},
+										{
+											"key": "clientId",
+											"value": "{{clientId}}",
+											"type": "text"
+										},
+										{
+											"key": "sessionId",
+											"value": "{{sessionId}}",
+											"type": "text"
+										},
+										{
+											"key": "subjectId",
+											"value": "{{subjectId}}",
+											"type": "text"
+										},
+										{
+											"key": "subjectType",
+											"value": "{{subjectType}}",
+											"type": "text"
+										},
+										{
+											"key": "idMapping",
+											"value": "[\n    {\n        \"clientId\": \"{{clientId}}\",\n        \"systemInstanceId\": \"\",\n        \"sourceTestCfg\": \"{{testCfg}}\",\n        \"platformInternalId\": \"{{subjectId}}\",\n        \"platformExternalId\": \"{{subjectId}}\"\n    }\n]",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "https://api-int.euw-dev.aws.alight.com/api/session/startSessionForPerson",
+									"protocol": "https",
+									"host": [
+										"api-int",
+										"euw-dev",
+										"aws",
+										"alight",
+										"com"
+									],
+									"path": [
+										"api",
+										"session",
+										"startSessionForPerson"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "healthGuidance/healthCareCostSummary",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"\r",
+											"tests[\"Status code is 200\"] = responseCode.code === 200;\r",
+											"\r",
+											"const res=pm.response.json()\r",
+											"\r",
+											"pm.test(\"PPT have only medical plan details \", () => {\r",
+											"  res.planArray.forEach(planArrays => \r",
+											"    pm.expect(planArrays.healthCoverageBenefitType).to.be.oneOf([\"medical\",\"prescriptionDrug\"]));\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}"
+									},
+									{
+										"key": "alightPersonSessionToken",
+										"value": "{{alightPersonSessionToken}}"
+									},
+									{
+										"key": "alightRequestHeader",
+										"value": "{\"clientId\":\"{{clientId}}\",\"subjectId\":\"{{subjectId}}\",\"subjectType\":\"{{subjectType}}\"}"
+									}
+								],
+								"url": {
+									"raw": "https://api-int.euw-dev.aws.alight.com/api/p/tba/healthguidance/healthCareCostSummary",
+									"protocol": "https",
+									"host": [
+										"api-int",
+										"euw-dev",
+										"aws",
+										"alight",
+										"com"
+									],
+									"path": [
+										"api",
+										"p",
+										"tba",
+										"healthguidance",
+										"healthCareCostSummary"
+									],
+									"query": [
+										{
+											"key": "effectiveDate",
+											"value": "2024-11-25",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "TC-02- Validating Dental only",
+					"item": [
+						{
+							"name": "Step2: Start Session For Person",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"postman.setGlobalVariable(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));",
+											"tests[\"Status code is 200\"] = responseCode.code === 200;",
+											"",
+											"//pm.environment.set(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));",
+											"",
+											"",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"pm.globals.set(\"urlLifeCycle\", \"INT\"); // local, INT, QA, QC, PROD \r",
+											"pm.globals.set(\"brokerUserId\", \"Portal\");\r",
+											"pm.globals.set(\"clientId\", \"19968\");\r",
+											"pm.globals.set(\"testCfg\", \"BZVB\");\r",
+											"pm.globals.set(\"subjectType\", \"platformExternalId\");\r",
+											"pm.globals.set(\"subjectId\", \"529800102\");\r",
+											"// pm.globals.set(\"subjectType\", \"platformInternalId\");\r",
+											"// pm.globals.set(\"subjectId\", \"384100041\");\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/x-www-form-urlencoded"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "brokerUserId",
+											"value": "{{brokerUserId}}",
+											"type": "text"
+										},
+										{
+											"key": "clientId",
+											"value": "{{clientId}}",
+											"type": "text"
+										},
+										{
+											"key": "sessionId",
+											"value": "{{sessionId}}",
+											"type": "text"
+										},
+										{
+											"key": "subjectId",
+											"value": "{{subjectId}}",
+											"type": "text"
+										},
+										{
+											"key": "subjectType",
+											"value": "{{subjectType}}",
+											"type": "text"
+										},
+										{
+											"key": "idMapping",
+											"value": "[\n    {\n        \"clientId\": \"{{clientId}}\",\n        \"systemInstanceId\": \"\",\n        \"sourceTestCfg\": \"{{testCfg}}\",\n        \"platformInternalId\": \"{{subjectId}}\",\n        \"platformExternalId\": \"{{subjectId}}\"\n    }\n]",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "https://api-int.euw-dev.aws.alight.com/api/session/startSessionForPerson",
+									"protocol": "https",
+									"host": [
+										"api-int",
+										"euw-dev",
+										"aws",
+										"alight",
+										"com"
+									],
+									"path": [
+										"api",
+										"session",
+										"startSessionForPerson"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "healthGuidance/healthCareCostSummary",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const res=pm.response.json()\r",
+											"tests[\"Status code is 200\"] = responseCode.code === 200;\r",
+											"\r",
+											"pm.test(\"PPT have only dental plan details \", () => {\r",
+											"  res.planArray.forEach(planArrays => \r",
+											"    pm.expect(planArrays.healthCoverageBenefitType).to.be.oneOf([\"dental\"]));\r",
+											"});"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}"
+									},
+									{
+										"key": "alightPersonSessionToken",
+										"value": "{{alightPersonSessionToken}}"
+									},
+									{
+										"key": "alightRequestHeader",
+										"value": "{\"clientId\":\"{{clientId}}\",\"subjectId\":\"{{subjectId}}\",\"subjectType\":\"{{subjectType}}\"}"
+									}
+								],
+								"url": {
+									"raw": "https://api-int.euw-dev.aws.alight.com/api/p/tba/healthguidance/healthCareCostSummary",
+									"protocol": "https",
+									"host": [
+										"api-int",
+										"euw-dev",
+										"aws",
+										"alight",
+										"com"
+									],
+									"path": [
+										"api",
+										"p",
+										"tba",
+										"healthguidance",
+										"healthCareCostSummary"
+									],
+									"query": [
+										{
+											"key": "effectiveDate",
+											"value": "2024-11-25",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "TC-03- Negative scenario",
+					"item": [
+						{
+							"name": "Step2: Start Session For Person",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"postman.setGlobalVariable(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));",
+											"tests[\"Status code is 200\"] = responseCode.code === 200;",
+											"",
+											"//pm.environment.set(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));",
+											"",
+											"",
+											""
+										],
+										"type": "text/javascript"
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"pm.globals.set(\"urlLifeCycle\", \"INT\"); // local, INT, QA, QC, PROD \r",
+											"pm.globals.set(\"brokerUserId\", \"Portal\");\r",
+											"pm.globals.set(\"clientId\", \"19968\");\r",
+											"pm.globals.set(\"testCfg\", \"D@3B\");\r",
+											"pm.globals.set(\"subjectType\", \"platformExternalId\");\r",
+											"pm.globals.set(\"subjectId\", \"890900077\");\r",
+											"// pm.globals.set(\"subjectType\", \"platformInternalId\");\r",
+											"// pm.globals.set(\"subjectId\", \"384100041\");\r",
+											"pm.globals.set(\"businessProcessReferenceId\", \"340462181\");\r",
+											"\r",
+											"\r",
+											"// 890900077 - Dental\r",
+											"\r",
+											"//890900076- no dental\r",
+											"\r",
+											"//989197591- 3 coverages\r",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/x-www-form-urlencoded"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "brokerUserId",
+											"value": "{{brokerUserId}}",
+											"type": "text"
+										},
+										{
+											"key": "clientId",
+											"value": "{{clientId}}",
+											"type": "text"
+										},
+										{
+											"key": "sessionId",
+											"value": "{{sessionId}}",
+											"type": "text"
+										},
+										{
+											"key": "subjectId",
+											"value": "{{subjectId}}",
+											"type": "text"
+										},
+										{
+											"key": "subjectType",
+											"value": "{{subjectType}}",
+											"type": "text"
+										},
+										{
+											"key": "idMapping",
+											"value": "[\n    {\n        \"clientId\": \"{{clientId}}\",\n        \"systemInstanceId\": \"\",\n        \"sourceTestCfg\": \"{{testCfg}}\",\n        \"platformInternalId\": \"\",\n        \"platformExternalId\": \"\"\n    }\n]",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "https://api-int.euw-dev.aws.alight.com/api/session/startSessionForPerson",
+									"protocol": "https",
+									"host": [
+										"api-int",
+										"euw-dev",
+										"aws",
+										"alight",
+										"com"
+									],
+									"path": [
+										"api",
+										"session",
+										"startSessionForPerson"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "healthGuidance/healthCareCostSummary",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"tests[\"Status code is 500 because of Access Token Mismatch\"] = responseCode.code === 500;\r",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{accessToken}}"
+									},
+									{
+										"key": "alightPersonSessionToken",
+										"value": "{{alightPersonSessionToken}}"
+									},
+									{
+										"key": "alightRequestHeader",
+										"value": "{\"clientId\":\"{{clientId}}\",\"subjectId\":\"{{subjectId}}\",\"subjectType\":\"{{subjectType}}\"}"
+									}
+								],
+								"url": {
+									"raw": "https://api-int.euw-dev.aws.alight.com/api/p/tba/healthguidance/healthCareCostSummary",
+									"protocol": "https",
+									"host": [
+										"api-int",
+										"euw-dev",
+										"aws",
+										"alight",
+										"com"
+									],
+									"path": [
+										"api",
+										"p",
+										"tba",
+										"healthguidance",
+										"healthCareCostSummary"
+									],
+									"query": [
+										{
+											"key": "effectiveDate",
+											"value": "2024-11-25",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "serviceName",
+			"value": "healthguidance-p-tba",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,1823 @@
+{
+	"info": {
+		"_postman_id": "8affd20d-5999-4345-8ff7-f818ef5bca54",
+		"name": "Automated_HM_HealthGuidance_EchoCore_collections",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39767513"
+	},
+	"item": [
+		{
+			"name": "PreTest",
+			"item": [
+				{
+					"name": "Get OAuth Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"get oauth token\", function() {",
+									"    pm.response.to.have.status(200);",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.auth_status).to.equal('AUTHENTICATED')",
+									"    console.log('oauth token = ' + jsonData.access_token);",
+									"    pm.collectionVariables.set('oauthToken', jsonData.access_token);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{oauthPassword}}",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "{{oauthUsername}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "https://{{apiServer}}/api/oauth/token",
+							"protocol": "https",
+							"host": [
+								"{{apiServer}}"
+							],
+							"path": [
+								"api",
+								"oauth",
+								"token"
+							]
+						},
+						"description": "Retrieves an oAuth token."
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check - unauthorized",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"response is unauthorized\", function() {",
+									"    pm.response.to.have.status(404);",
+									"    //var jsonData = pm.response.json();",
+									"    //pm.expect(jsonData.message).to.equal('No message available');",
+									"})"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "alightPersonSessionToken",
+								"value": "{{alightPersonSessionToken}}",
+								"type": "text"
+							},
+							{
+								"key": "alightRequestHeader",
+								"value": "{\"clientId\":\"{{clientId}}\",\"subjectId\":\"{{subjectId1}}\",\"consumerReferenceId\":\"{{consumerReferenceId}}\",\"subjectType\":\"{{subjectType}}\"}",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer{{accessToken}}",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "https://{{apiServer}}/api/{{servicePath}}/health",
+							"protocol": "https",
+							"host": [
+								"{{apiServer}}"
+							],
+							"path": [
+								"api",
+								"{{servicePath}}",
+								"health"
+							]
+						},
+						"description": "Health Check Unauthorized"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Testcases",
+			"item": [
+				{
+					"name": "Echo",
+					"item": [
+						{
+							"name": "TC_01_5022_NTNL_20201110",
+							"item": [
+								{
+									"name": "Step2: Start Session For Person",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.collectionVariables.set(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));    ",
+													"",
+													"tests[\"Status code is 200\"] = responseCode.code === 200;",
+													"//pm.environment.set(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));",
+													"",
+													"",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													"pm.collectionVariables.set(\"brokerUserId\", \"DomainTestUser\");\r",
+													"pm.collectionVariables.set(\"clientId\", \"19968\");\r",
+													"pm.collectionVariables.set(\"subjectType\", \"PlatformInternalId\");\r",
+													"pm.collectionVariables.set(\"testCfg\", \"BZAB\");\r",
+													"//pm.collectionVariables.set(\"subjectId\", \"95041076\");//NTNL\r",
+													"//pm.collectionVariables.set(\"businessProcessReferenceId\",\"94820039\");\r",
+													"pm.collectionVariables.set(\"subjectId\", \"872051125\");//PPT\r",
+													"pm.collectionVariables.set(\"businessProcessReferenceId\",\"215720003\");\r",
+													"pm.collectionVariables.set(\"urlLifeCycle\", \"INT\");"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"auth": {
+											"type": "noauth"
+										},
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/x-www-form-urlencoded"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "urlencoded",
+											"urlencoded": [
+												{
+													"key": "brokerUserId",
+													"value": "{{brokerUserId}}",
+													"type": "text"
+												},
+												{
+													"key": "clientId",
+													"value": "{{clientId}}",
+													"type": "text"
+												},
+												{
+													"key": "sessionId",
+													"value": "{{sessionId}}",
+													"type": "text"
+												},
+												{
+													"key": "subjectId",
+													"value": "{{subjectId}}",
+													"type": "text"
+												},
+												{
+													"key": "subjectType",
+													"value": "{{subjectType}}",
+													"type": "text"
+												},
+												{
+													"key": "idMapping",
+													"value": "[{ \"clientId\" : \"{{clientId}}\",\"normalizedClientId\":\"{{normalizedClientId}}\", \"platformType\": \"{{platformType}}\",\"domain\":\"{{domain}}\", \"sourceSchemaName\": \"{{sourceSchemaName}}\", \"platformInternalId\": \"{{subjectId}}\",\"platformExternalId\": \"\" },{ \"clientId\" : \"{{clientId}}\",  \"sourceTestCfg\" : \"{{testCfg}}\" }]",
+													"type": "text"
+												}
+											]
+										},
+										"url": {
+											"raw": "https://{{apiServer}}/api/session/startSessionForPerson",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"session",
+												"startSessionForPerson"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "personEnrollments/eligiblePlans",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"var alightResponseHeader = JSON.parse(pm.response.headers.get(\"alightResponseHeader\"));",
+													"pm.environment.set(\"systemTicketsValue\", alightResponseHeader.systemTickets[0].value);",
+													"pm.environment.set(\"systemTicketsKey\", alightResponseHeader.systemTickets[0].key);",
+													"",
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.expect(pm.response.code).to.equal(200);",
+													"});",
+													"pm.test(\"enrollment check\", function () {",
+													"    var jsonData = pm.response.json();",
+													"    pm.variables.set(\"enrollment\", false);",
+													"    if (jsonData.eligiblePlans[0].eligiblePlanCode == \"AE\") {",
+													"        var j = jsonData.eligiblePlans[0].plans.length;",
+													"        var k = jsonData.eligiblePlans[0].plans;",
+													"        for (var i = 0; i < j; i++) {",
+													"            if ((k[i].planId == \"8904\" && k[i].planDescription == \"Retiree Dental\")) {",
+													"                pm.variables.set(\"enrollment\", true);",
+													"                break; // Added break to exit loop upon finding a match",
+													"            } else {",
+													"                pm.variables.set(\"enrollment\", false);",
+													"            }",
+													"        }",
+													"    }",
+													"    pm.expect(pm.variables.get(\"enrollment\")).to.equal(true);",
+													"});",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"subjectId\":\"{{subjectId}}\",\"subjectType\":\"PlatformInternalId\"}"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "https://{{apiServer}}/api/enrollment/personEnrollments/{{businessProcessReferenceId}}/eligiblePlans",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"enrollment",
+												"personEnrollments",
+												"{{businessProcessReferenceId}}",
+												"eligiblePlans"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "healthGuidance/personQuestions",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {\r",
+													"    pm.response.to.have.status(200);\r",
+													"});\r",
+													"var jsonData=pm.response.json();\r",
+													"id=1;\r",
+													"pm.test(\"Question&Answers\",()=>{    \r",
+													"    pm.variables.set(\"questions\",\"false\");\r",
+													"    if(jsonData.questionsAndAnswers[0].planId==\"9000\"){\r",
+													"        for(var i=0;i<jsonData.questionsAndAnswers[0].questions.length;i++){\r",
+													"           if((pm.expect(jsonData.questionsAndAnswers[0].questions[i].personAnswers[0].estimateType).to.be.oneOf([\"nationalAverages\",\"priorYearUtilization\",\"participantAnswers\"])) &&  pm.expect(jsonData.questionsAndAnswers[0].questions[i].questionsId).to.equal(id.toString())){\r",
+													"               //console.log(id);\r",
+													"               id++;\r",
+													"\r",
+													"            }\r",
+													"            pm.variables.set(\"questions\",\"true\");\r",
+													"        }\r",
+													"    }\r",
+													"    pm.expect(\"true\").to.equal(pm.variables.get(\"questions\"));\r",
+													"})\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"platformInternalId\":\"{{subjectId}}\",\"subjectType\":\"PlatformExternalId\",\"systemTickets\":[{\"value\":\"{{systemTicketsValue}}\",\"key\":\"{{systemTicketsKey}}\"}]}"
+											},
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/healthguidance/healthGuidance/personQuestions?planId=9000&businessProcessReferenceId={{businessProcessReferenceId}}&guidanceType=standardGuidance",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"healthguidance",
+												"healthGuidance",
+												"personQuestions"
+											],
+											"query": [
+												{
+													"key": "planId",
+													"value": "9000"
+												},
+												{
+													"key": "businessProcessReferenceId",
+													"value": "{{businessProcessReferenceId}}"
+												},
+												{
+													"key": "guidanceType",
+													"value": "standardGuidance"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "healthGuidance/personAnswers",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"\r",
+													"pm.test(\"Status code is 200\", function () {\r",
+													"    pm.response.to.have.status(201);\r",
+													"});\r",
+													"pm.test(\"Response message is Successful POST\",function(){\r",
+													"    const responseText = pm.response.text();\r",
+													"    pm.expect(responseText).to.include(\"Successful POST\");\r",
+													"\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"platformInternalId\":\"{{subjectId}}\",\"subjectType\":\"PlatformExternalId\",\"systemTickets\":[{\"value\":\"{{systemTicketsValue}}\",\"key\":\"{{systemTicketsKey}}\"}]}"
+											},
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"answers\": [\r\n    {\r\n      \"planId\": \"9000\",\r\n      \"businessProcessReferenceId\": \"215720003\",\r\n      \"questionnaireCompletionDate\": \"2020-11-01\",\r\n      \"guidanceType\": \"standardGuidance\",\r\n      \"questions\": [\r\n        {\r\n          \"questionsId\": \"1\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"2\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"3\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n                                {\r\n          \"questionsId\": \"4\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n                                {\r\n          \"questionsId\": \"5\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n                                \r\n        {\r\n          \"questionsId\": \"6\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n                                {\r\n          \"questionsId\": \"7\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"8\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"5\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"9\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"1\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"10\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"1\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"11\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n                                {\r\n          \"questionsId\": \"12\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"13\",\r\n          \"personInternalId\": \"872051125\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        }\r\n        ]\r\n    }\r\n  ]\r\n}\r\n"
+										},
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/healthguidance/healthGuidance/personAnswers",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"healthguidance",
+												"healthGuidance",
+												"personAnswers"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "healthGuidance/computeHealthcareCosts",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"//postman.setGlobalVariable(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));\r",
+													"    pm.test(\"Status code is 200\", function () {\r",
+													"        pm.expect(pm.response.code).to.equal(200);\r",
+													"    });\r",
+													"    \r",
+													"pm.test(\"computeHealthcarecosts validation\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.variables.set(\"healthcarecost\", false);\r",
+													"    if(jsonData.estimate.estimateType == \"participantAnswers\") {\r",
+													"        var a= jsonData.estimate.optionEstimates.length;\r",
+													"        var j= jsonData.estimate.optionEstimates;\r",
+													"        for(i=0;i<a;i++){\r",
+													"            if(j[i].optionId==\"10463\"){\r",
+													"                pm.variables.set(\"healthcarecost\", true);\r",
+													"                break;\r",
+													"            }\r",
+													"            else{\r",
+													"                pm.variables.set(\"healthcarecost\",false);\r",
+													"            }\r",
+													"            \r",
+													"        }\r",
+													"        \r",
+													"    }\r",
+													"    pm.expect(pm.variables.get(\"healthcarecost\")).to.equal(true);\r",
+													"});\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"platformInternalId\":\"{{subjectId}}\",\"subjectType\":\"PlatformExternalId\",\"systemTickets\":[{\"value\":\"{{systemTicketsValue}}\",\"key\":\"{{systemTicketsKey}}\"}]}"
+											}
+										],
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/healthguidance/healthGuidance/computeHealthcareCosts?planId=9000&businessProcessReferenceId={{businessProcessReferenceId}}&guidanceType=standardGuidance",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"healthguidance",
+												"healthGuidance",
+												"computeHealthcareCosts"
+											],
+											"query": [
+												{
+													"key": "planId",
+													"value": "9000"
+												},
+												{
+													"key": "businessProcessReferenceId",
+													"value": "{{businessProcessReferenceId}}"
+												},
+												{
+													"key": "guidanceType",
+													"value": "standardGuidance"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "TC_02__NH_NTNL/PPT_20200701",
+							"item": [
+								{
+									"name": "Step2: Start Session For Person",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.collectionVariables.set(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));    ",
+													"",
+													"tests[\"Status code is 200\"] = responseCode.code === 200;"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													"pm.collectionVariables.set(\"brokerUserId\", \"DomainTestUser\");\r",
+													"pm.collectionVariables.set(\"clientId\", \"19968\");\r",
+													"pm.collectionVariables.set(\"subjectType\", \"PlatformInternalId\");\r",
+													"pm.collectionVariables.set(\"testCfg\", \"BZAB\");\r",
+													"pm.collectionVariables.set(\"subjectId\", \"791141072\");//291141056/791141072\r",
+													"pm.collectionVariables.set(\"businessProcessReferenceId\",\"173720096\");\r",
+													"pm.collectionVariables.set(\"urlLifeCycle\", \"INT\");"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/x-www-form-urlencoded"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "urlencoded",
+											"urlencoded": [
+												{
+													"key": "brokerUserId",
+													"value": "{{brokerUserId}}",
+													"type": "text"
+												},
+												{
+													"key": "clientId",
+													"value": "{{clientId}}",
+													"type": "text"
+												},
+												{
+													"key": "sessionId",
+													"value": "{{sessionId}}",
+													"type": "text"
+												},
+												{
+													"key": "subjectId",
+													"value": "{{subjectId}}",
+													"type": "text"
+												},
+												{
+													"key": "subjectType",
+													"value": "{{subjectType}}",
+													"type": "text"
+												},
+												{
+													"key": "idMapping",
+													"value": "[{ \"clientId\" : \"{{clientId}}\",\"normalizedClientId\":\"{{normalizedClientId}}\", \"platformType\": \"{{platformType}}\",\"domain\":\"{{domain}}\", \"sourceSchemaName\": \"{{sourceSchemaName}}\", \"platformInternalId\": \"{{subjectId}}\",\"platformExternalId\": \"\" },{ \"clientId\" : \"{{clientId}}\",  \"sourceTestCfg\" : \"{{testCfg}}\" }]",
+													"type": "text"
+												}
+											]
+										},
+										"url": {
+											"raw": "https://{{apiServer}}/api/session/startSessionForPerson",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"session",
+												"startSessionForPerson"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "personEnrollments/eligiblePlans Copy",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"var alightResponseHeader = JSON.parse(pm.response.headers.get(\"alightResponseHeader\"));",
+													"pm.environment.set(\"systemTicketsValue\", alightResponseHeader.systemTickets[0].value);",
+													"pm.environment.set(\"systemTicketsKey\", alightResponseHeader.systemTickets[0].key);",
+													"",
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.expect(pm.response.code).to.equal(200);",
+													"});",
+													"pm.test(\"enrollment check\", function () {",
+													"    var jsonData = pm.response.json();",
+													"    pm.variables.set(\"enrollment\", false);",
+													"    if (jsonData.eligiblePlans[0].eligiblePlanCode == \"AE\") {",
+													"        var j = jsonData.eligiblePlans[0].plans.length;",
+													"        var k = jsonData.eligiblePlans[0].plans;",
+													"        for (var i = 0; i < j; i++) {",
+													"            if ((k[i].planId == \"3500\" && k[i].planDescription == \"Medical\")) {",
+													"                pm.variables.set(\"enrollment\", true);",
+													"                break; // Added break to exit loop upon finding a match",
+													"            } else {",
+													"                pm.variables.set(\"enrollment\", false);",
+													"            }",
+													"        }",
+													"    }",
+													"    pm.expect(pm.variables.get(\"enrollment\")).to.equal(true);",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"subjectId\":\"{{subjectId}}\",\"subjectType\":\"PlatformInternalId\"}"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}",
+												"disabled": true
+											}
+										],
+										"url": {
+											"raw": "https://{{apiServer}}/api/enrollment/personEnrollments/{{businessProcessReferenceId}}/eligiblePlans",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"enrollment",
+												"personEnrollments",
+												"{{businessProcessReferenceId}}",
+												"eligiblePlans"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "healthGuidance/personQuestions",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {\r",
+													"    pm.response.to.have.status(200);\r",
+													"});\r",
+													"var jsonData = pm.response.json();\r",
+													"let id = 1;\r",
+													"pm.test(\"Question&Answers\", () => {    \r",
+													"    pm.variables.set(\"questions\", \"false\");\r",
+													"    if (jsonData.questionsAndAnswers[0].planId == \"3500\") {\r",
+													"        for (var i = 0; i < jsonData.questionsAndAnswers[0].questions.length; i++) {\r",
+													"            if ([\"nationalAverages\", \"priorYearUtilization\", \"participantAnswers\"].includes(jsonData.questionsAndAnswers[0].questions[i].personAnswers[0].estimateType) && \r",
+													"                pm.expect(jsonData.questionsAndAnswers[0].questions[i].questionsId).to.equal(id.toString())) {\r",
+													"                console.log(id);\r",
+													"                id++;\r",
+													"            }\r",
+													"            pm.variables.set(\"questions\", \"true\");\r",
+													"        }\r",
+													"    }\r",
+													"    pm.expect(pm.variables.get(\"questions\")).to.equal(\"true\");\r",
+													"});\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"platformInternalId\":\"{{subjectId}}\",\"subjectType\":\"PlatformExternalId\",\"systemTickets\":[{\"value\":\"{{systemTicketsValue}}\",\"key\":\"{{systemTicketsKey}}\"}]}"
+											},
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/healthguidance/healthGuidance/personQuestions?planId=3500&businessProcessReferenceId={{businessProcessReferenceId}}&guidanceType=standardGuidance",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"healthguidance",
+												"healthGuidance",
+												"personQuestions"
+											],
+											"query": [
+												{
+													"key": "planId",
+													"value": "3500"
+												},
+												{
+													"key": "businessProcessReferenceId",
+													"value": "{{businessProcessReferenceId}}"
+												},
+												{
+													"key": "guidanceType",
+													"value": "standardGuidance"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "healthGuidance/personAnswers",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"\r",
+													"pm.test(\"Status code is 200\", function () {\r",
+													"    pm.response.to.have.status(201);\r",
+													"});\r",
+													"pm.test(\"Response message is Successful POST\",function(){\r",
+													"    const responseText = pm.response.text();\r",
+													"    pm.expect(responseText).to.include(\"Successful POST\");\r",
+													"\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"platformInternalId\":\"{{subjectId}}\",\"subjectType\":\"PlatformExternalId\",\"systemTickets\":[{\"value\":\"{{systemTicketsValue}}\",\"key\":\"{{systemTicketsKey}}\"}]}"
+											},
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"answers\": [\r\n    {\r\n      \"planId\": \"3500\",\r\n      \"businessProcessReferenceId\": \"173720096\",\r\n      \"questionnaireCompletionDate\": \"2021-06-15\",\r\n      \"guidanceType\": \"standardGuidance\",\r\n      \"questions\": [\r\n        {\r\n          \"questionsId\": \"5\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"999\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"6\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"999\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"9\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"1\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n                                {\r\n          \"questionsId\": \"10\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n                                {\r\n          \"questionsId\": \"11\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n                                \r\n        {\r\n          \"questionsId\": \"12\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"999\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n                                {\r\n          \"questionsId\": \"13\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"999\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"14\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"999\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"15\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"999\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"16\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"999\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"17\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"999\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n                                {\r\n          \"questionsId\": \"20\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"27\",\r\n          \"personInternalId\": \"791141072\",\r\n          \"answersValue\": \"999\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        }\r\n       \r\n                         \r\n         \r\n                  ]\r\n    }\r\n  ]\r\n}\r\n"
+										},
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/healthguidance/healthGuidance/personAnswers",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"healthguidance",
+												"healthGuidance",
+												"personAnswers"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "healthGuidance/computeHealthcareCosts",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"//postman.setGlobalVariable(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));\r",
+													"    pm.test(\"Status code is 200\", function () {\r",
+													"        pm.expect(pm.response.code).to.equal(200);\r",
+													"    });\r",
+													"    \r",
+													"pm.test(\"computeHealthcarecosts validation\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.variables.set(\"healthcarecost\", false);\r",
+													"    if(jsonData.estimate.estimateType == \"participantAnswers\") {\r",
+													"        var a= jsonData.estimate.optionEstimates.length;\r",
+													"        var j= jsonData.estimate.optionEstimates;\r",
+													"        for(i=0;i<a;i++){\r",
+													"            if(j[i].optionId==\"11103\"){\r",
+													"                pm.variables.set(\"healthcarecost\", true);\r",
+													"                break;\r",
+													"            }\r",
+													"            else{\r",
+													"                pm.variables.set(\"healthcarecost\",false);\r",
+													"            }\r",
+													"            \r",
+													"        }\r",
+													"        \r",
+													"    }\r",
+													"    pm.expect(pm.variables.get(\"healthcarecost\")).to.equal(true);\r",
+													"});\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"platformInternalId\":\"{{subjectId}}\",\"subjectType\":\"PlatformExternalId\",\"systemTickets\":[{\"value\":\"{{systemTicketsValue}}\",\"key\":\"{{systemTicketsKey}}\"}]}",
+												"description": "Id - 904200008, reference Id - 170400005, planId - 3500"
+											}
+										],
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/healthguidance/healthGuidance/computeHealthcareCosts?planId=3500&businessProcessReferenceId={{businessProcessReferenceId}}&guidanceType=standardGuidance",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"healthguidance",
+												"healthGuidance",
+												"computeHealthcareCosts"
+											],
+											"query": [
+												{
+													"key": "planId",
+													"value": "3500"
+												},
+												{
+													"key": "businessProcessReferenceId",
+													"value": "{{businessProcessReferenceId}}"
+												},
+												{
+													"key": "guidanceType",
+													"value": "standardGuidance"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "TC_03_8845_PRIOR YR_20200801",
+							"item": [
+								{
+									"name": "Step2: Start Session For Person Copy",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.collectionVariables.set(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));    ",
+													"",
+													"tests[\"Status code is 200\"] = responseCode.code === 200;"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													"pm.collectionVariables.set(\"brokerUserId\", \"DomainTestUser\");\r",
+													"pm.collectionVariables.set(\"clientId\", \"19968\");\r",
+													"pm.collectionVariables.set(\"subjectType\", \"PlatformInternalId\");\r",
+													"pm.collectionVariables.set(\"testCfg\", \"BZAB\");\r",
+													"pm.collectionVariables.set(\"subjectId\", \"478131091\");\r",
+													"pm.collectionVariables.set(\"businessProcessReferenceId\",\"473820056\");\r",
+													"pm.collectionVariables.set(\"urlLifeCycle\", \"INT\");"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/x-www-form-urlencoded"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "urlencoded",
+											"urlencoded": [
+												{
+													"key": "brokerUserId",
+													"value": "{{brokerUserId}}",
+													"type": "text"
+												},
+												{
+													"key": "clientId",
+													"value": "{{clientId}}",
+													"type": "text"
+												},
+												{
+													"key": "sessionId",
+													"value": "{{sessionId}}",
+													"type": "text"
+												},
+												{
+													"key": "subjectId",
+													"value": "{{subjectId}}",
+													"type": "text"
+												},
+												{
+													"key": "subjectType",
+													"value": "{{subjectType}}",
+													"type": "text"
+												},
+												{
+													"key": "idMapping",
+													"value": "[{ \"clientId\" : \"{{clientId}}\",\"normalizedClientId\":\"{{normalizedClientId}}\", \"platformType\": \"{{platformType}}\",\"domain\":\"{{domain}}\", \"sourceSchemaName\": \"{{sourceSchemaName}}\", \"platformInternalId\": \"{{subjectId}}\",\"platformExternalId\": \"\" },{ \"clientId\" : \"{{clientId}}\",  \"sourceTestCfg\" : \"{{testCfg}}\" }]",
+													"type": "text"
+												}
+											]
+										},
+										"url": {
+											"raw": "https://{{apiServer}}/api/session/startSessionForPerson",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"session",
+												"startSessionForPerson"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "personEnrollments/eligiblePlans",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"var alightResponseHeader = JSON.parse(postman.getResponseHeader(\"alightResponseHeader\"));",
+													"pm.environment.set(\"systemTicketsValue\", alightResponseHeader.systemTickets[0].value);",
+													"pm.environment.set(\"systemTicketsKey\", alightResponseHeader.systemTickets[0].key);",
+													"",
+													"pm.test(\"Status code is 200\", function () {",
+													"    pm.expect(pm.response.code).to.equal(200);",
+													"});",
+													"pm.test(\"enrollment check\", function () {",
+													"    var jsonData = pm.response.json();",
+													"    pm.variables.set(\"enrollment\", false);",
+													"    if (jsonData.eligiblePlans[0].eligiblePlanCode == \"AE\") {",
+													"        var j = jsonData.eligiblePlans[0].plans.length;",
+													"        var k = jsonData.eligiblePlans[0].plans;",
+													"        for (var i = 0; i < j; i++) {",
+													"            if ((k[i].planId == \"5030\" && k[i].planDescription == \"Basic AD&D Insurance\")) {",
+													"                pm.variables.set(\"enrollment\", true);",
+													"                break; // Added break to exit loop upon finding a match",
+													"            } else {",
+													"                pm.variables.set(\"enrollment\", false);",
+													"            }",
+													"        }",
+													"    }",
+													"    pm.expect(pm.variables.get(\"enrollment\")).to.equal(true);",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"subjectId\":\"{{subjectId}}\",\"subjectType\":\"PlatformInternalId\"}"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											}
+										],
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/enrollment/personEnrollments/{{businessProcessReferenceId}}/eligiblePlans",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"enrollment",
+												"personEnrollments",
+												"{{businessProcessReferenceId}}",
+												"eligiblePlans"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "healthGuidance/personQuestions",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.test(\"Status code is 200\", function () {\r",
+													"    pm.response.to.have.status(200);\r",
+													"});\r",
+													"var jsonData=pm.response.json();\r",
+													"id=1;\r",
+													"pm.test(\"Question&Answers\",()=>{    \r",
+													"    pm.variables.set(\"questions\",\"false\");\r",
+													"    if(jsonData.questionsAndAnswers[0].planId==\"9000\"){\r",
+													"        for(var i=0;i<jsonData.questionsAndAnswers[0].questions.length;i++){\r",
+													"           if((pm.expect(jsonData.questionsAndAnswers[0].questions[i].personAnswers[0].estimateType).to.be.oneOf([\"nationalAverages\",\"priorYearUtilization\",\"participantAnswers\"])) &&  pm.expect(jsonData.questionsAndAnswers[0].questions[i].questionsId).to.equal(id.toString())){\r",
+													"               //console.log(id)\r",
+													"               id++;\r",
+													"            }\r",
+													"            pm.variables.set(\"questions\",\"true\");\r",
+													"        }\r",
+													"    }\r",
+													"    pm.expect(\"true\").to.equal(pm.variables.get(\"questions\"));\r",
+													"})\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"platformInternalId\":\"{{subjectId}}\",\"subjectType\":\"PlatformExternalId\",\"systemTickets\":[{\"value\":\"{{systemTicketsValue}}\",\"key\":\"{{systemTicketsKey}}\"}]}"
+											},
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/healthguidance/healthGuidance/personQuestions?planId=9000&businessProcessReferenceId={{businessProcessReferenceId}}&guidanceType=standardGuidance",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"healthguidance",
+												"healthGuidance",
+												"personQuestions"
+											],
+											"query": [
+												{
+													"key": "planId",
+													"value": "9000"
+												},
+												{
+													"key": "businessProcessReferenceId",
+													"value": "{{businessProcessReferenceId}}"
+												},
+												{
+													"key": "guidanceType",
+													"value": "standardGuidance"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "healthGuidance/personAnswers",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"\r",
+													"pm.test(\"Status code is 200\", function () {\r",
+													"    pm.response.to.have.status(201);\r",
+													"});\r",
+													"pm.test(\"Response message is Successful POST\",function(){\r",
+													"    const responseText = pm.response.text();\r",
+													"    pm.expect(responseText).to.include(\"Successful POST\");\r",
+													"\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"platformInternalId\":\"{{subjectId}}\",\"subjectType\":\"PlatformExternalId\",\"systemTickets\":[{\"value\":\"{{systemTicketsValue}}\",\"key\":\"{{systemTicketsKey}}\"}]}"
+											},
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"answers\": [\r\n    {\r\n      \"planId\": \"9000\",\r\n      \"businessProcessReferenceId\": \"473820056\",\r\n      \"questionnaireCompletionDate\": \"2021-06-15\",\r\n      \"guidanceType\": \"standardGuidance\",\r\n      \"questions\": [\r\n        {\r\n          \"questionsId\": \"1\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"2\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"3\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"4\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"5\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"6\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"7\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"8\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"9\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"10\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"11\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"12\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"13\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"14\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"2\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"15\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"1\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"16\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"2\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"17\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"18\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"19\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"20\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"21\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"22\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"23\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"24\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"25\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"3\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"26\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"1\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"27\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        }\r\n    ]\r\n    }\r\n    ]\r\n}\r\n"
+										},
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/healthguidance/healthGuidance/personAnswers",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"healthguidance",
+												"healthGuidance",
+												"personAnswers"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "healthGuidance/computeHealthcareCosts",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"\r",
+													"//postman.setGlobalVariable(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));\r",
+													"    pm.test(\"Status code is 200\", function () {\r",
+													"        pm.expect(pm.response.code).to.equal(200);\r",
+													"    });\r",
+													"    \r",
+													"pm.test(\"computeHealthcarecosts validation\", function () {\r",
+													"    var jsonData = pm.response.json();\r",
+													"    pm.variables.set(\"healthcarecost\", false);\r",
+													"    if(jsonData.estimate.estimateType == \"participantAnswers\") {\r",
+													"        var a= jsonData.estimate.optionEstimates.length;\r",
+													"        var j= jsonData.estimate.optionEstimates;\r",
+													"        for(i=0;i<a;i++){\r",
+													"            if(j[i].optionId==\"10413\"){\r",
+													"                pm.variables.set(\"healthcarecost\", true);\r",
+													"                break;\r",
+													"            }\r",
+													"            else{\r",
+													"                pm.variables.set(\"healthcarecost\",false);\r",
+													"            }\r",
+													"            \r",
+													"        }\r",
+													"        \r",
+													"    }\r",
+													"    pm.expect(pm.variables.get(\"healthcarecost\")).to.equal(true);\r",
+													"});\r",
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"platformInternalId\":\"{{subjectId}}\",\"subjectType\":\"PlatformExternalId\",\"systemTickets\":[{\"value\":\"{{systemTicketsValue}}\",\"key\":\"{{systemTicketsKey}}\"}]}",
+												"description": "Id - 904200008, reference Id - 170400005, planId - 3500"
+											}
+										],
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/healthguidance/healthGuidance/computeHealthcareCosts?planId=9000&businessProcessReferenceId={{businessProcessReferenceId}}&guidanceType=standardGuidance",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"healthguidance",
+												"healthGuidance",
+												"computeHealthcareCosts"
+											],
+											"query": [
+												{
+													"key": "planId",
+													"value": "9000"
+												},
+												{
+													"key": "businessProcessReferenceId",
+													"value": "{{businessProcessReferenceId}}"
+												},
+												{
+													"key": "guidanceType",
+													"value": "standardGuidance"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Negative Scenario",
+							"item": [
+								{
+									"name": "Step2: Start Session For Person Copy",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"pm.collectionVariables.set(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));    ",
+													"",
+													"tests[\"Status code is 200\"] = responseCode.code === 200;"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													"pm.collectionVariables.set(\"brokerUserId\", \"DomainTestUser\");\r",
+													"pm.collectionVariables.set(\"clientId\", \"19968\");\r",
+													"pm.collectionVariables.set(\"subjectType\", \"PlatformInternalId\");\r",
+													"pm.collectionVariables.set(\"testCfg\", \"BZAB\");\r",
+													"pm.collectionVariables.set(\"subjectId\", \"478131091\");\r",
+													"pm.collectionVariables.set(\"businessProcessReferenceId\",\"473820056\");\r",
+													"pm.collectionVariables.set(\"urlLifeCycle\", \"INT\");"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/x-www-form-urlencoded"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "urlencoded",
+											"urlencoded": [
+												{
+													"key": "brokerUserId",
+													"value": "{{brokerUserId}}",
+													"type": "text"
+												},
+												{
+													"key": "clientId",
+													"value": "{{clientId}}",
+													"type": "text"
+												},
+												{
+													"key": "sessionId",
+													"value": "{{sessionId}}",
+													"type": "text"
+												},
+												{
+													"key": "subjectId",
+													"value": "{{subjectId}}",
+													"type": "text"
+												},
+												{
+													"key": "subjectType",
+													"value": "{{subjectType}}",
+													"type": "text"
+												},
+												{
+													"key": "idMapping",
+													"value": "[{ \"clientId\" : \"{{clientId}}\",\"normalizedClientId\":\"{{normalizedClientId}}\", \"platformType\": \"{{platformType}}\",\"domain\":\"{{domain}}\", \"sourceSchemaName\": \"{{sourceSchemaName}}\", \"platformInternalId\": \"{{subjectId}}\",\"platformExternalId\": \"\" },{ \"clientId\" : \"{{clientId}}\",  \"sourceTestCfg\" : \"{{testCfg}}\" }]",
+													"type": "text"
+												}
+											]
+										},
+										"url": {
+											"raw": "https://{{apiServer}}/api/session/startSessionForPerson",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"session",
+												"startSessionForPerson"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "personEnrollments/eligiblePlans",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"// Negative Test",
+													"pm.test(\"Status code is 401\", function () {",
+													"    pm.response.to.have.status(401);",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}",
+												"disabled": true
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"subjectId\":\"{{subjectId}}\",\"subjectType\":\"PlatformInternalId\"}"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											}
+										],
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/enrollment/personEnrollments/{{businessProcessReferenceId}}/eligiblePlans",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"enrollment",
+												"personEnrollments",
+												"{{businessProcessReferenceId}}",
+												"eligiblePlans"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "healthGuidance/personQuestions",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"// Negative Test\r",
+													"pm.test(\"Status code is 401\", function () {\r",
+													"    pm.response.to.have.status(401);\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										},
+										{
+											"listen": "prerequest",
+											"script": {
+												"exec": [
+													""
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"platformInternalId\":\"{{subjectId}}\",\"subjectType\":\"PlatformExternalId\",\"systemTickets\":[{\"value\":\"{{systemTicketsValue}}\",\"key\":\"{{systemTicketsKey}}\"}]}"
+											},
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}",
+												"disabled": true
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/healthguidance/healthGuidance/personQuestions?planId=9000&businessProcessReferenceId={{businessProcessReferenceId}}&guidanceType=standardGuidance",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"healthguidance",
+												"healthGuidance",
+												"personQuestions"
+											],
+											"query": [
+												{
+													"key": "planId",
+													"value": "9000"
+												},
+												{
+													"key": "businessProcessReferenceId",
+													"value": "{{businessProcessReferenceId}}"
+												},
+												{
+													"key": "guidanceType",
+													"value": "standardGuidance"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "healthGuidance/personAnswers",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"// Negative Test\r",
+													"pm.test(\"Status code is 401\", function () {\r",
+													"    pm.response.to.have.status(401);\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"platformInternalId\":\"{{subjectId}}\",\"subjectType\":\"PlatformExternalId\",\"systemTickets\":[{\"value\":\"{{systemTicketsValue}}\",\"key\":\"{{systemTicketsKey}}\"}]}"
+											},
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}",
+												"disabled": true
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"answers\": [\r\n    {\r\n      \"planId\": \"9000\",\r\n      \"businessProcessReferenceId\": \"473820056\",\r\n      \"questionnaireCompletionDate\": \"2021-06-15\",\r\n      \"guidanceType\": \"standardGuidance\",\r\n      \"questions\": [\r\n        {\r\n          \"questionsId\": \"1\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"2\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"3\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"4\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"5\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"6\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"7\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"8\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"9\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"10\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"11\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"12\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"13\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"14\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"2\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"15\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"1\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"16\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"2\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"17\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"18\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"19\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"20\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"21\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"22\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"nationalAverages\"\r\n        },\r\n        {\r\n          \"questionsId\": \"23\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"24\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"25\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"3\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"26\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"1\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        },\r\n        {\r\n          \"questionsId\": \"27\",\r\n          \"personInternalId\": \"478131091\",\r\n          \"answersValue\": \"0\",\r\n          \"estimateType\": \"priorYearUtilization\"\r\n        }\r\n    ]\r\n    }\r\n    ]\r\n}\r\n"
+										},
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/healthguidance/healthGuidance/personAnswers",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"healthguidance",
+												"healthGuidance",
+												"personAnswers"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "healthGuidance/computeHealthcareCosts",
+									"event": [
+										{
+											"listen": "test",
+											"script": {
+												"exec": [
+													"postman.setGlobalVariable(\"alightPersonSessionToken\", postman.getResponseHeader(\"alightPersonSessionToken\"));\r",
+													"// Negative Test\r",
+													"pm.test(\"Status code is 401\", function () {\r",
+													"    pm.response.to.have.status(401);\r",
+													"});"
+												],
+												"type": "text/javascript",
+												"packages": {}
+											}
+										}
+									],
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{oauthToken}}"
+											},
+											{
+												"key": "alightPersonSessionToken",
+												"value": "{{alightPersonSessionToken}}",
+												"disabled": true
+											},
+											{
+												"key": "alightRequestHeader",
+												"value": "{\"clientId\":\"{{clientId}}\",\"platformInternalId\":\"{{subjectId}}\",\"subjectType\":\"PlatformExternalId\",\"systemTickets\":[{\"value\":\"{{systemTicketsValue}}\",\"key\":\"{{systemTicketsKey}}\"}]}",
+												"description": "Id - 904200008, reference Id - 170400005, planId - 3500"
+											}
+										],
+										"url": {
+											"raw": "https://{{apiServer}}/api/p/tba/healthguidance/healthGuidance/computeHealthcareCosts?planId=9000&businessProcessReferenceId={{businessProcessReferenceId}}&guidanceType=standardGuidance",
+											"protocol": "https",
+											"host": [
+												"{{apiServer}}"
+											],
+											"path": [
+												"api",
+												"p",
+												"tba",
+												"healthguidance",
+												"healthGuidance",
+												"computeHealthcareCosts"
+											],
+											"query": [
+												{
+													"key": "planId",
+													"value": "9000"
+												},
+												{
+													"key": "businessProcessReferenceId",
+													"value": "{{businessProcessReferenceId}}"
+												},
+												{
+													"key": "guidanceType",
+													"value": "standardGuidance"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "serviceName",
+			"value": "healthguidance-p-tba"
+		},
+		{
+			"key": "servicePath",
+			"value": "/healthguidance-p-tba"
+		},
+		{
+			"key": "oauthToken",
+			"value": ""
+		},
+		{
+			"key": "brokerUserId",
+			"value": ""
+		},
+		{
+			"key": "clientId",
+			"value": ""
+		},
+		{
+			"key": "testCfg",
+			"value": ""
+		},
+		{
+			"key": "subjectType",
+			"value": ""
+		},
+		{
+			"key": "subjectId",
+			"value": ""
+		},
+		{
+			"key": "businessProcessReferenceId",
+			"value": ""
+		},
+		{
+			"key": "urlLifeCycle",
+			"value": ""
+		},
+		{
+			"key": "urlRootEnrollment",
+			"value": ""
+		},
+		{
+			"key": "alightPersonSessionToken",
+			"value": ""
+		}
+	]
+}

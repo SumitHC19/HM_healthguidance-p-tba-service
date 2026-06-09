@@ -1,0 +1,86 @@
+buildscript {
+	ext {
+	    //springBootVersion = '1.5.2.RELEASE'
+	    springBootVersion = '3.5.+'
+		// Set build/publish version.
+		if(project.hasProperty('version') && (project.getProperty('version') == 'unspecified')) {
+			project.setProperty('version', 'UPOINT-SNAPSHOT')
+		}
+		version = project.getProperty('version')
+		// Set resolve/publish repository type.
+		repoType = project.hasProperty('repoType') ? project.getProperty('repoType') : 'upoint'
+	}
+	configurations.all {
+		resolutionStrategy.cacheDynamicVersionsFor 0, 'seconds'
+	}
+	repositories {
+		maven {
+			url "${artifactory_contextUrl}/${repoType}-plugins-release"
+		}
+	}
+	dependencies {
+		classpath("com.alight.gradle:devops-gradle-plugin:5.+") { changing = true }
+		classpath("org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}")
+		classpath('com.alight.gradle:automation-gradle-plugin:4.+'){ changing = true} // for spring upgrade 
+	}
+}
+plugins {
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+// Apply plugins.
+apply plugin: com.alight.gradle.plugins.ServicePlugin
+apply plugin: 'io.spring.dependency-management'
+apply plugin: 'org.springframework.boot'
+apply plugin: com.alight.gradle.plugins.AutomationPlugin // for spring upgrade
+// Group/version.
+group = 'com.alight.upoint'
+version = project.version 
+// Core utilities and spring cloud framework (inherited from core).
+dependencyManagement {
+	resolutionStrategy {
+		cacheDynamicVersionsFor 0, 'seconds'
+	}
+	imports {
+mavenBom ('com.alight.hwsip:integration-shared-v8-util:8.+')
+mavenBom ('com.alight.hwsip:prvd-tba-v8-util:8.+')
+mavenBom ('com.alight.upoint:upn-spring-starter-v4-util:4.+')
+mavenBom ('com.alight.hwsip:connector-shared-v8-util:8.+')
+mavenBom ('com.alight.hwsip:hwsip-udp-shared-v6-util:6.+')
+	}
+}
+dependencies {
+	implementation('com.alight.hwsip:prvd-tba')
+implementation group: 'com.alight.upoint', name: 'upn-spring-starter-v4-util', version:'4.+'
+	implementation ('org.springframework.cloud:spring-cloud-starter-bootstrap')
+	implementation('com.alight.hwsip:prvd-tba-sv-intf')
+	implementation('com.alight.hwsip:consumerConfiguration-util')
+	implementation('org.springframework.boot:spring-boot-starter-actuator')
+	implementation "org.springframework.boot:spring-boot-starter-aop"
+	implementation('org.springframework.cloud:spring-cloud-starter-openfeign')
+	implementation('com.alight.upoint:upoint-logging')
+	//implementation ('com.alight.hwsip:healthguidance-v6-util:6.+')
+	implementation ('com.alight.hwsip:healthguidance-v6-util:6.0.0-SNAPSHOT.+')
+	
+	implementation('org.springframework.boot:spring-boot-starter-web')
+	implementation group: 'org.mongodb',name:'bson'
+	implementation group: 'org.mongodb', name: 'mongodb-driver-sync'
+	implementation group: 'org.mongodb', name: 'mongodb-driver-core'
+	implementation('com.alight.upoint:upn-spring-web')
+	implementation('com.alight.upoint:upn-core-dto')
+	implementation('com.alight.hwsip:connector-mongo')
+	testImplementation('org.springframework.boot:spring-boot-starter-test')	
+	testImplementation ('org.mockito:mockito-core:5.12.0')
+    testImplementation "org.mockito:mockito-junit-jupiter:5.12.0"
+    testImplementation('org.springframework.security:spring-security-test')
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+	testImplementation('org.meanbean:meanbean:2.0.3')
+	testImplementation 'org.springframework.cloud:spring-cloud-starter-contract-stub-runner'
+	testImplementation 'org.springframework.cloud:spring-cloud-test-support:4.3.1'
+	// testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+test {
+    testLogging {
+        events "skipped", "failed"
+    }
+    useJUnitPlatform()
+}

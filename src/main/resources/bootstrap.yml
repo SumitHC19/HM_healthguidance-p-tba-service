@@ -1,0 +1,24 @@
+spring:
+  application:
+# Name of service and given value will be used while registering service in Consul
+    name: healthguidance-p-tba
+# Consul configuration to register the service. Below configuration must be provided if Application.java uses @EnableDiscoveryClient annotation.
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:10.0.2.15}
+      port: ${CONSUL_PORT:8500}      
+# Able to find other registered services, but self-registration is thru Registrator.
+      discovery:
+        enabled: true
+        register: false
+        health-check-path: /health
+      config:
+# Where to find the config        
+        prefix: /upoint-config
+        format: FILES
+# Should it fail if it does not find the properties?        
+        fail-fast: false
+# Watch a key prefix with the interval provided and reload the conf         
+        watch:          
+          enabled: true
+          delay:   1000

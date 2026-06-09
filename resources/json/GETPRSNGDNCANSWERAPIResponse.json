@@ -1,0 +1,40 @@
+{
+  "o7615082PlanId" : 0,
+  "o7615082EnrlActRefId" : 0,
+  "o7615082QuesCpltDt" : "1800-01-01",
+  "o7615082SvutilArCt" : 0,
+  "o7615082DpndArCt" : 0,
+  "o7615082Filler1Ct" : 0,
+  "o7615082SvutilAr" : [{
+      "o7615082CmQuesId" : 0,
+      "o7615082QuesType" : "aString",
+      "o7615082CmLblTx" : "aString",
+      "o7615082AnsType" : "aString",
+      "o7615082SvAnsArCt" : 0,
+      "o7615082Filler2Ct" : 0,
+      "o7615082SvAnsAr" : [{
+          "o7615082CvPrsnIntnId" : 0,
+          "o7615082CstmSvQy" : 0,
+          "o7615082PrevSvQy" : 0,
+          "o7615082NtnlSvQy" : 0,
+          "o7615082Filler3Ct" : 0
+        }],
+      "o7615082Filler4Ct" : 0
+    }],
+  "o7615082DpndAr" : [{
+      "o7615082CovPrsnIntnId" : 0,
+      "o7615082FrstNm" : "aString",
+      "o7615082MiddleNm" : "aString",
+      "o7615082LastNm" : "aString",
+      "o7615082LastSuffix" : "aString",
+      "o7615082RltnCd" : "aString",
+      "o7615082RltnDescTx" : "aString",
+      "o7615082RltnTrnlTx" : "aString",
+      "o7615082AgeQy" : 0.0,
+      "o7615082BrthDt" : "1800-01-01",
+      "o7615082SexCd" : "aString",
+      "o7615082MtrnEligCd" : false,
+      "o7615082Filler5Ct" : 0
+    }],
+  "o7615082Filler6Ct" : 0
+}

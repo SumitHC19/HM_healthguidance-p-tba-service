@@ -1,0 +1,28 @@
+{
+  "oapi04ZipCd" : "aString",
+  "oapi04PlanId" : 0,
+  "oapi04QuesCpltDt" : "1800-01-01",
+  "oapi04MeeEstmCd" : "aString",
+  "oapi04PlanYyBegdt" : "aString",
+  "oapi04OptArCt" : 0,
+  "oapi04Filler1Ct" : 0,
+  "oapi04OptAr" : [{
+      "oapi04OptId" : 0,
+      "oapi04CvCatId" : 0,
+      "oapi04TotPrAt" : 0.0,
+      "oapi04TotCrAt" : 0.0,
+      "oapi04PptSaAvlbBalAt" : 0.0,
+      "oapi04DedAt" : 0.0,
+      "oapi04CpayOfcAt" : 0.0,
+      "oapi04CpayRxAt" : 0.0,
+      "oapi04CpayEcAt" : 0.0,
+      "oapi04MdclUsgAt" : 0.0,
+      "oapi04RxUsgAt" : 0.0,
+      "oapi04OthrExpnAt" : 0.0,
+      "oapi04TotEeCostAt" : 0.0,
+      "oapi04OopStblAt" : 0.0,
+      "oapi04NetPrAt" : 0.0,
+      "oapi04Filler2Ct" : 0
+    }],
+  "oapi04Filler3Ct" : 0
+}
